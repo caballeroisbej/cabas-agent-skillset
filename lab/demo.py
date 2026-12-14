@@ -1,5 +1,5 @@
 """A small, offline demonstration. Does not touch installed skills."""
-from .build import LOCK, REFS, read, reference, trial_report
+from .build import LOCK, REFS, read, reference, transfer_report, trial_report
 from .radar import assess, sample
 from .synthesis import digest, synthesize
 
@@ -9,6 +9,18 @@ def main():
     for name in REFS:
         entry, guide = reference(name)
         print(f'  {name:7} {len(entry.encode())} + {len(guide.encode())} = {len((entry+guide).encode())}')
+    entry, ui = reference('ui')
+    art = reference('arte')[1]
+    direction = reference('direccion')[1]
+    print('  Dirección inicial (entrada, dirección y arte)', len((entry + direction + art).encode()))
+    shopping = reference('controles')[1] + reference('compra')[1]
+    print('  Con compra y controles', len((entry + direction + art + shopping).encode()))
+    print('  Perfil opcional hasta 1400 bytes JSON, sin incluir el salto de línea')
+    print('  Transferencia · sin guía / v1 / revisión', transfer_report().split('** | ')[1].splitlines()[0])
+    field = read('evals/field.json')
+    print('  Cotización · registro de recorridos web, sin medir ventas ni preferencia')
+    for engine, run in field['browsers'].items():
+        print(f"    {engine} {run['version']} · {run['standalone']} directos y {run['comparison']} en el comparador")
     print('\nPiloto · A E sin guía / B F con guía / C D abreviadas')
     print(trial_report().split('**Total** | ')[1].splitlines()[0])
     print('\nEnsayo local con dos fuentes ficticias')

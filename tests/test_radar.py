@@ -138,3 +138,45 @@ class Radar(unittest.TestCase):
         self.assertEqual(len(result['candidates']), 1)
         self.assertEqual(result['candidates'][0]['corroborated'], ['reduced'])
         self.assertEqual(result['drafts'][0]['owners'], 2)
+
+    def test_no_credit_for_same_passage_or_metadata(self):
+        text = b'Reduced motion animation.'
+        self.assertEqual(observe(b'\xef\xbb\xbf---\r\n' + text + b'\r\n---\r\nOther'), {})
+        self.assertEqual(observe(b'---\n' + text), {})
+        self.assertFalse(synthesize([doc('a', b'A\n' + text), doc('b', b'B\n' + text.upper())]))
+        self.assertEqual(assess(dict(ROW, size=1), REV, OLD, b'MIT'), ('pin-mismatch', None))
+
+    def test_watch_only_does_not_feed_drafts(self):
+        watched = dict(ROW, watch_only=True)
+        with patch.object(gh, 'discover', return_value=[]), patch.object(gh, 'active', return_value=True), \
+                patch.object(gh, 'head', return_value=REV), patch.object(gh, 'raw', side_effect=[NEW, b'MIT']), \
+                patch('lab.radar.sample', side_effect=AssertionError('watch only')):
+            result = scan([watched])
+        self.assertEqual(result['checked'][0]['status'], 'manual')
+        self.assertEqual(result['changes'], [watched])
+        self.assertTrue(result['issues'])
+
+    def test_corroboration_requires_cited_candidate(self):
+        item = dict(private=False, archived=False, fork=False, license={'spdx_id': 'MIT'})
+        results = [dict(item, full_name=n) for n in ('beta/new', 'copy/repeat')]
+
+        def data(repo, rev, path):
+            if repo == ROW['repo']:
+                return OLD if path == ROW['path'] else b'MIT'
+            return NEW if repo == 'beta/new' else b'Intro\n' + OLD.upper()
+
+        with patch.object(gh, 'discover', return_value=results), patch.object(gh, 'active', return_value=True), \
+                patch.object(gh, 'head', return_value=REV), patch.object(gh, 'pick', return_value='SKILL.md'), \
+                patch.object(gh, 'raw', side_effect=data):
+            report = scan([ROW])
+        unique, duplicate = report['candidates']
+        self.assertEqual(unique['corroborated'], ['reduced'])
+        self.assertIn('reduced', duplicate['hits'])
+        self.assertEqual(duplicate['corroborated'], [])
+
+    def test_passage_lines_share_normalization(self):
+        a = doc('a', b'Heading\r' + OLD)
+        b = doc('b', b'Title\r' + NEW)
+        self.assertEqual(a['passages'], doc('a', b'Heading\r\n' + OLD)['passages'])
+        self.assertNotEqual(a['passages'], b['passages'])
+        self.assertEqual(synthesize([a, b])[0]['owners'], 2)

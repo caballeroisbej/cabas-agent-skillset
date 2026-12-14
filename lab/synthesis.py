@@ -4,11 +4,35 @@ from difflib import unified_diff
 from hashlib import sha256
 import re
 
-from .build import REFS, reference
+from .build import OWNERS, reference
 
 # Two cues within a short passage provide a lead for a falsifiable experiment.
 # A lead is not an endorsement. Even a negation could match.
 IDEAS = {
+    'cost': ('compra', r'\b(?:price|pricing|fees?)\b', r'cost|total|checkout|shipping',
+             'Tras cambiar una opción, contrasta el total anterior con el nuevo.',
+             'Modifica una cantidad y vuelve al resumen sin perder las demás selecciones.'),
+    'brand': ('direccion', r'\bbrand\b', r'audience|brief|direction|voice',
+              'Al cambiar el tono, prueba la voz también en un error.',
+              'Compara el titular y una incidencia realista bajo la misma dirección.'),
+    'action': ('controles', r'\bbuttons?\b', r'primary action|verb|submit|label',
+               'Prueba el estado pendiente con una segunda pulsación rápida.',
+               'Repite el gesto antes de la respuesta y comprueba que el efecto ocurra una sola vez.'),
+    'crop': ('arte', r'\bcrop\w*\b', r'focal|subject|portrait|viewport',
+             'Si el encuadre cambia, compara qué parte del sujeto queda bajo los controles.',
+             'Revisa dos anchos opuestos con la misma imagen y ubica el detalle que explica la oferta.'),
+    'labels': ('mapa', r'\blabels?\b', r'diagram|edges?|arrows?',
+               'Cuando dos rutas comparten un tramo, coloca la condición junto a la bifurcación.',
+               'Sigue ambas rutas en escala de grises y localiza la primera decisión que las separa.'),
+    'preference': ('gusto', r'\bpreferences?\b', r'feedback|override|project.scope',
+                   'Antes de recordar una excepción, contrástala con otra pieza donde no debería aplicarse.',
+                   'Una petición de marca local no debe reemplazar el criterio general.'),
+    'parity': ('cambio', r'\b(?:parity|migration)\b', r'contract|rollback|replay|compatib',
+               'Comprueba si una salida nueva sigue siendo legible al volver a la versión anterior.',
+               'Lee una muestra escrita por la nueva versión con el lector anterior en un entorno aislado.'),
+    'origin': ('evidencia', r'\b(?:sources?|claims?)\b', r'original|corroborat|duplicate|independent',
+               'Cuando cambie el autor aparente, sigue la cadena hasta el dato inicial.',
+               'Dos boletines traducidos que citan el mismo estudio conservan una sola fuente primaria.'),
     'last-input': ('motion', r'\b(?:revers\w*|interrupt\w*)\b', r'last (?:click|input)|focus|cancel|trigger',
                    'Incluye una secuencia de tres cambios de dirección y comprueba que prevalezca la última orden.',
                    'Invierte la trayectoria dos veces antes de que termine la primera transición y revisa el foco.'),
@@ -60,9 +84,15 @@ def patch(path, before, after):
                                 fromfile='a/' + path, tofile='b/' + path))
 
 
+def normalized_text(body):
+    return body.decode('utf-8-sig').replace('\r\n', '\n').replace('\r', '\n')
+
+
 def observe(body):
-    text = body.decode('utf-8')
-    if text.startswith('---\n') and '\n---\n' in text:
+    text = normalized_text(body)
+    if text.startswith('---\n'):
+        if '\n---\n' not in text:
+            return {}
         end = text.index('\n---\n') + 5
         text = '\n' * text.count('\n', 0, end) + text[end:]
     if '\0' in text:
@@ -91,12 +121,18 @@ def observe(body):
 def synthesize(samples):
     """Corroborate across owners and distinct files, ignoring repeated content."""
     evidence = defaultdict(list)
+    passages = defaultdict(set)
     seen = set()
     for sample in samples:
         if sample['sha256'] in seen:
             continue
         seen.add(sample['sha256'])
         for idea, (start, end) in sample['hits'].items():
+            key = sample.get('passages', {}).get(idea)
+            if key and key in passages[idea]:
+                continue
+            if key:
+                passages[idea].add(key)
             evidence[idea].append((sample['repo'], sample['url'] + f'#L{start}-L{end}'))
     drafts = []
     for ident, links in sorted(evidence.items()):
@@ -107,7 +143,7 @@ def synthesize(samples):
         original = reference(ref)[1]
         if sentence in original:
             continue
-        skill = 'caba-diseno' if ref in REFS[:3] else 'caba-repo'
+        skill = OWNERS[ref]
         path = f'skills/{skill}/references/{ref}.md'
         proposed = original.rstrip() + ' ' + sentence + '\n'
         if len(proposed.encode()) <= 1100:

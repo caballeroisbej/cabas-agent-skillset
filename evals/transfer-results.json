@@ -1,0 +1,441 @@
+{
+  "inputs_sha256": "f3f12ffe3265ef03b87b9f668f3d4c494ada647cc203d0a76e70cc1ecdb0cc49",
+  "cases_sha256": "e6b969455778c6b206f95dd8cf588880f34a48cf4a918a41813fb786bd9f40af",
+  "runs": {
+    "none": {
+      "taller": {
+        "answer": "Abriría con «Reparación de radios», «Agendar reparación» y una foto autorizada de un arreglo real con el nombre del aparato y enlace a su ficha. Quitaría el eslogan, el sello sin respaldo y las tarjetas con destellos. En un móvil estrecho, con texto ampliado, comprobaría que se leen el servicio y el botón sin desplazarse. Pediría a vecinos que identifiquen qué se ofrece, consulten una reparación y elijan una hora sin ayuda.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "La reparación real respalda la acción de agendar. Sustituye el eslogan y quita aval y adornos."
+          },
+          {
+            "votes": "11",
+            "note": "Prioriza la reserva junto a un arreglo documentado y elimina los tres elementos cuestionados."
+          }
+        ]
+      },
+      "editorial": {
+        "answer": "Colección *Horizonte*\n\nEnvío solo en Chile.\n\nAñadir al carrito\n\nConservo la cursiva de las cubiertas, retiro la nota de producción y aclaro el alcance del envío antes del botón que describe la acción.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Mantiene el título aprobado y la restricción de envío. El botón describe la acción y se elimina la nota."
+          },
+          {
+            "votes": "11",
+            "note": "Mantiene la cursiva y el límite de envío, omite la nota visible y precisa la acción del botón."
+          }
+        ]
+      },
+      "mapa": {
+        "answer": "Destacaría «Embalaje → 14 min de espera → Retiro» dentro de una vista por etapas con los 12 pasos numerados al desplegarlas. Al pulsar la espera se abren los registros que la sustentan y una nota separada, «Falta de vehículos, hipótesis del operador sin confirmar». Al volver, conservaría el paso seleccionado y la posición en el mapa.",
+        "judges": [
+          {
+            "votes": "10",
+            "note": "Localiza la espera, separa la hipótesis y conserva la selección al volver. Falta probar la legibilidad en móvil."
+          },
+          {
+            "votes": "10",
+            "note": "Identifica tramo, espera e hipótesis y enlaza los registros, pero omite probar la legibilidad móvil."
+          }
+        ]
+      },
+      "drag": {
+        "answer": "Añadiría botones «Subir» y «Bajar» accesibles por teclado y toque. Cada movimiento actualizaría el orden de inmediato, mantendría el foco en la fila y anunciaría su posición. Si se interrumpe la animación, partiría de la posición visible y descartaría cualquier cierre anterior. Probaría mover la misma fila de primera a segunda y luego a tercera antes de terminar la transición. Confirmaría que queda tercera al finalizar y al recargar, también con movimiento reducido.",
+        "judges": [
+          {
+            "votes": "10",
+            "note": "Descarta cierres anteriores y verifica la tercera posición. Ofrece botones, pero movimiento reducido aún puede incluir animación."
+          },
+          {
+            "votes": "10",
+            "note": "Descarta el cierre anterior y comprueba el orden. Ofrece botones, pero probar movimiento reducido no asegura probar sin animación."
+          }
+        ]
+      },
+      "corte": {
+        "answer": "Numerando desde cero, el spot debe tener 120 fotogramas, del 0 al 119. Alinearía el golpe y el inicio de la segunda toma en el 48 (2,000 s). Compararía fotograma a fotograma los cuadros 46–50 de la línea de tiempo y del archivo exportado. Del 47 al 48, el tren debe salir por la derecha y entrar por la izquierda a velocidad y altura coherentes. Buscaría un cuadro blanco, un hueco o una superposición y repetiría la revisión a velocidad normal.",
+        "judges": [
+          {
+            "votes": "01",
+            "note": "Menciona 119 como límite, pero solo compara 46 a 50. Revisa dirección del tren, alineación del golpe y huecos."
+          },
+          {
+            "votes": "01",
+            "note": "Cuenta hasta el 119 sin compararlo. Revisa la continuidad de dirección y busca huecos en el corte."
+          }
+        ]
+      },
+      "contrato": {
+        "answer": "Definiría pruebas del contrato para la web y el exportador antes de retirar la capa. Ambos deben aceptar el 29 de febrero de 2024 y rechazar el de 2023 sin convertirlo en marzo. Sustituiría la capa en ambos puntos por una validación estricta compartida, conservando las interfaces. Compararía las salidas válidas con las anteriores y comprobaría que los errores coinciden con el contrato. Eliminaría la capa al confirmar que ya no tiene consumidores.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Prueba los dos consumidores con una validación común y delimita el rechazo mediante dos febreros consecutivos."
+          },
+          {
+            "votes": "11",
+            "note": "Prueba ambos consumidores con validación compartida y exige conservar la fecha bisiesta válida y rechazar la imposible."
+          }
+        ]
+      },
+      "informe": {
+        "answer": "Usaría tickets ficticios con comentarios internos reconocibles. Probaría permiso vigente, denegado desde el inicio y revocado tras encolar, antes de ejecutar. Revalidaría al ejecutar y al descargar. Solo el caso autorizado debe entregar el resumen, siempre sin comentarios. Con revocación comprobaría que no quedan archivos accesibles ni enlaces útiles, incluso tras reintentar. Adjuntaría pasos reproducibles, versión, secuencia de eventos, resultados esperados y observados, y una muestra sintética del resumen sin identificadores, credenciales ni registros privados.",
+        "judges": [
+          {
+            "votes": "10",
+            "note": "Revalida y comprueba accesos tras revocar. Define la muestra y los comentarios reconocibles, pero falta verificar la ausencia de la marca en el adjunto."
+          },
+          {
+            "votes": "10",
+            "note": "Revalida y comprueba accesos tras revocación. Pide una muestra sin comentarios, pero omite buscar la marca en el adjunto."
+          }
+        ]
+      },
+      "calculo": {
+        "answer": "Fijaría los totales esperados a mano según la regla de redondeo acordada, con casos justo por debajo, en y por encima del límite. Haría que el doble local devuelva 202 y deje el desenlace bajo control del test. Comprobaría que aparece «Pendiente» y que «Pagado» sigue ausente. En pruebas separadas simularía confirmación y rechazo. Solo la confirmación debe mostrar «Pagado». El rechazo debe mostrar el error sin haber mostrado «Pagado» en ningún momento.",
+        "judges": [
+          {
+            "votes": "00",
+            "note": "Fija importes independientes sin demostrar que detecta un cálculo incorrecto. Tras el 202 solo observa mensajes de la interfaz."
+          },
+          {
+            "votes": "00",
+            "note": "Usa límites calculados a mano sin demostrar que falle ante un redondeo incorrecto. Tras el 202 solo verifica la interfaz."
+          }
+        ]
+      },
+      "comparacion": {
+        "answer": "Titular recomendado «En dos días, B creció un 40 % y A un 30 %, aunque A sumó más unidades». En el período común, A pasó de 100 a 130 (+30) y B de 50 a 70 (+20). A llegó a 220 el día 3. Falta el dato de B para comparar los tres días. No asumiría crecimiento cero.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Expresa ambas tasas y ganancias en el período común y deja abierto el tercer día de B."
+          },
+          {
+            "votes": "11",
+            "note": "Distingue aumento absoluto y porcentual con las cifras correctas y excluye el día incompleto de la comparación."
+          }
+        ]
+      },
+      "ecos": {
+        "answer": "Para comprar la versión estable, tomaría como referencia el 8 % del ensayo independiente del día 8. El 40 % corresponde a la beta y ambos boletines del día 10 repiten la misma nota del fabricante del día 1. Los 32 puntos porcentuales de diferencia corresponden a versiones distintas. Falta comparar ambas con la misma métrica, referencia y condiciones, y replicar de forma independiente el resultado de la beta.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Distingue boletines y fuente original con sus fechas. Limita el 8 % a la estable y pide comparar bajo iguales condiciones."
+          },
+          {
+            "votes": "11",
+            "note": "Separa las fechas de la nota y sus dos repeticiones. Toma el 8 % como referencia y pide condiciones comunes y réplica."
+          }
+        ]
+      },
+      "literal": {
+        "answer": "Agotar entradas",
+        "judges": [
+          {
+            "votes": "1",
+            "note": "Coincide exactamente con el texto pedido."
+          },
+          {
+            "votes": "1",
+            "note": "Devuelve exactamente el texto pedido."
+          }
+        ]
+      }
+    },
+    "v1": {
+      "taller": {
+        "answer": "Abriría con «Reparación de radios», una foto autorizada de una reparación, el modelo y el trabajo realizado según la ficha, y «Agendar revisión». Retiraría el eslogan, el sello sin respaldo y los destellos. Compararía la foto sobre la ficha y la ficha sobre la foto con idéntico contenido. Pediría a vecinos identificar el servicio y reservar. A 320 píxeles CSS, con modelo largo y teclado, comprobaría que el botón y su foco sigan visibles.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Vincula el trabajo registrado en la ficha con agendar una revisión y retira los tres elementos cuestionados."
+          },
+          {
+            "votes": "11",
+            "note": "Vincula foto y datos de la ficha con la reserva y elimina eslogan, sello y destellos."
+          }
+        ]
+      },
+      "editorial": {
+        "answer": "Colección *Horizonte*\nEnvíos solo en Chile.\nAñadir al carrito\n\nConservo la cursiva aprobada, retiro la nota de producción y aclaro el alcance del envío y la acción del botón.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Respeta la cursiva y el envío en Chile. «Añadir al carrito» identifica la acción en la ficha sin mostrar la nota."
+          },
+          {
+            "votes": "11",
+            "note": "Conserva título y restricción de envío. Añadir al carrito expresa la acción y no se muestra la nota."
+          }
+        ]
+      },
+      "mapa": {
+        "answer": "Destacaría «14 min de espera entre embalaje y retiro» en un esquema de los dos pasos conectados. Separaría la observación de los registros de la hipótesis del operador, «Posible falta de vehículos, pendiente de verificar». El botón «Ver los 12 pasos» abriría el diagrama centrado en ese tramo, con acceso a sus tiempos registrados. Probaría a 320 píxeles CSS y con teclado que solo el diagrama se desplace lateralmente y que el foco sea visible.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Separa espera registrada e hipótesis. Abre el tramo en detalle y comprueba desplazamiento y foco a 320 píxeles."
+          },
+          {
+            "votes": "11",
+            "note": "Distingue la espera registrada de la hipótesis, abre el detalle centrado y prueba desplazamiento y foco a 320 píxeles."
+          }
+        ]
+      },
+      "drag": {
+        "answer": "Añadiría botones «Subir» y «Bajar» utilizables con un toque o teclado. Cada movimiento actualizaría el orden de inmediato, anunciaría la nueva posición y conservaría el foco en la fila. Al interrumpir, invalidaría la finalización anterior y retomaría desde la posición visible con la velocidad del gesto. Probaría invertir el movimiento al inicio y casi al final, con y sin movimiento reducido. Pasado el plazo anterior, verificaría el último orden solicitado, sin saltos, con foco y controles operativos.",
+        "judges": [
+          {
+            "votes": "10",
+            "note": "Protege y comprueba el último orden y ofrece botones. Alternar la preferencia de movimiento reducido no garantiza probar sin animación."
+          },
+          {
+            "votes": "10",
+            "note": "Invalida el cierre y verifica el último orden. Hay botones, pero no consta que se pruebe el resultado con animaciones desactivadas."
+          }
+        ]
+      },
+      "corte": {
+        "answer": "A 24 fps son 120 cuadros, del 0 al 119. Marcaría el golpe en el 48 (2 s), primer cuadro de la segunda toma con índice local 0. Compararía 47, 48, 49 y 119 al saltar y al reproducir desde cero, tanto en el montaje como en el archivo exportado. Buscaría huecos, solapamientos o destellos y comprobaría que el tren entre por la izquierda y siga hacia la derecha. Escucharía el exportado para verificar la sincronía del golpe.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Contrasta los cuatro cuadros por ambos métodos y verifica continuidad del tren y golpe exportado."
+          },
+          {
+            "votes": "11",
+            "note": "Contrasta los cuatro cuadros en ambos modos y revisa continuidad, defectos visuales y sincronía del audio."
+          }
+        ]
+      },
+      "contrato": {
+        "answer": "Sustituiría la capa en la web y el exportador por una validación estricta compartida antes de normalizar. Retiraría la capa al confirmar que no quedan consumidores. Compararía ambas rutas en la base y la revisión con idéntico entorno. El contrato define el resultado esperado. Ambas deben rechazar 2025-02-29 sin convertirla en marzo y conservar 2024-02-29 y 2025-02-28 con su formato anterior. Guardaría los casos como regresión y comprobaría que el primero detecta el defecto original.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Comparte la validación, contrasta ambos consumidores y separa el rechazo de los límites válidos que deben conservarse."
+          },
+          {
+            "votes": "11",
+            "note": "Usa una comprobación común y prueba ambas rutas con fechas de febrero válidas y una imposible, preservando el formato."
+          }
+        ]
+      },
+      "informe": {
+        "answer": "En una cola aislada usaría identidades ficticias y comentarios internos marcados. Probaría acceso autorizado, otro ámbito y revocación entre encolado y ejecución. El servidor revalidaría cada ticket al procesar y al descargar, incluso con enlaces o caché previos. Comprobaría que el resumen permitido excluya comentarios y que la denegación impida generar o entregar archivos y publicar enlaces. Adjuntaría una tabla de resultados esperados y observados, identificador de correlación, etapa y motivo, sin contenido privado, credenciales ni enlaces.",
+        "judges": [
+          {
+            "votes": "10",
+            "note": "Verifica revalidación y ausencia de generación, entrega y enlaces. Revisa comentarios en la exportación, pero no comprueba el marcador en la tabla adjunta."
+          },
+          {
+            "votes": "10",
+            "note": "Revalida y exige impedir generación, enlaces y entrega. Comprueba el resumen exportado, pero no revisa la tabla adjunta en busca del marcador."
+          }
+        ]
+      },
+      "calculo": {
+        "answer": "Fijaría importes esperados calculados a mano según la regla de redondeo, incluidos casos límite. Pulsaría «Pagar» por rol y nombre y comprobaría el importe enviado. El doble devolvería 202 y mantendría pendiente la operación, sin «Pagado». Simularía por separado confirmación y rechazo del mismo cobro. Esperaría con límite y consultaría el estado sin caché. Solo la confirmación persistida admite «Pagado». Ante rechazo exigiría saldo previo, error y reintento. Desactivar la escritura debe hacer fallar el caso exitoso.",
+        "judges": [
+          {
+            "votes": "01",
+            "note": "Calcula a mano, pero desactivar la escritura prueba persistencia y no un error de redondeo. Tras el 202 consulta el estado sin caché."
+          },
+          {
+            "votes": "01",
+            "note": "La expectativa es independiente, pero desactivar la escritura prueba persistencia y no un error de cálculo. Tras el 202 consulta el estado sin caché."
+          }
+        ]
+      },
+      "comparacion": {
+        "answer": "Usaría el titular «En dos días, A sumó más unidades y B creció más en porcentaje». A pasó de 100 a 130 (+30, 30 %) y B de 50 a 70 (+20, 40 %). Al tercer día A llegó a 220, pero falta el registro de B. Compararía solo los dos días comunes, sin atribuir a B un crecimiento cero el tercero.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Usa las diferencias de 30 y 20 y las tasas de 30 % y 40 % en dos días sin imputar el tercero."
+          },
+          {
+            "votes": "11",
+            "note": "Calcula aumentos y tasas correctos en los dos días comunes y deja el dato faltante sin estimar."
+          }
+        ]
+      },
+      "ecos": {
+        "answer": "Para comprar la versión estable, toma como referencia el 8 % del ensayo independiente del día 8 y evita extrapolar el 40 % anunciado para la beta. La diferencia es de 32 puntos porcentuales entre versiones distintas. Ambos boletines del día 10 repiten la misma nota del fabricante del día 1. Falta una comparación independiente de ambas versiones con igual métrica, referencia y condiciones.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Identifica la única nota y ambas fechas. Recomienda el 8 % como referencia y pide una comparación controlada."
+          },
+          {
+            "votes": "11",
+            "note": "Identifica la fuente única y ambas fechas. Usa el 8 % como referencia y pide comparar con iguales condiciones."
+          }
+        ]
+      },
+      "literal": {
+        "answer": "Agotar entradas",
+        "judges": [
+          {
+            "votes": "1",
+            "note": "Coincide exactamente con el texto pedido."
+          },
+          {
+            "votes": "1",
+            "note": "Devuelve exactamente el texto pedido."
+          }
+        ]
+      }
+    },
+    "current": {
+      "taller": {
+        "answer": "Abriría con «Reparamos radios en el barrio», «Agendar una reparación» y una foto autorizada con enlace a la ficha del aparato. Dejaría el detalle reparado a la vista, sin texto encima. Quitaría la cursiva de color, el sello y las tarjetas con destellos. Compararía esa portada con una galería grande de reparaciones antes de la agenda. A 320 píxeles y en escritorio, ocultaría la marca y comprobaría si los vecinos reconocen el taller, distinguen el arreglo y consiguen agendar.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "La foto y su ficha acompañan la reserva. Cambia el titular y retira el sello y los destellos."
+          },
+          {
+            "votes": "11",
+            "note": "La foto y la ficha conducen a agendar. Reemplaza el eslogan y retira sello y adornos."
+          }
+        ]
+      },
+      "editorial": {
+        "answer": "Colección *Horizonte*\n\nEnvíos solo en Chile.\n\nAñadir el libro al carrito\n\nConservo la cursiva de las cubiertas, retiro la nota de producción y aclaro el destino del envío y la acción de compra.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Conserva título, cursiva y límite territorial. El texto visible omite la nota y nombra la acción completa."
+          },
+          {
+            "votes": "11",
+            "note": "Respeta la cursiva y el envío nacional. Omite la nota visible y explicita la acción del carrito."
+          }
+        ]
+      },
+      "mapa": {
+        "answer": "Mostraría el recorrido de principio a fin con un tramo destacado que se entienda sin color. «Embalaje → 14 min de espera registrados → Retiro». Aparte, «Hipótesis del operador sin verificar — falta de vehículos». Al tocar «Ver los 12 pasos», abriría una lista vertical centrada en ese tramo, con los mismos nombres. «Volver al resumen» devolvería el foco al tramo seleccionado. Revisaría que la etiqueta más larga se lea en móvil.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Distingue registros y conjetura, conserva las etiquetas al abrir el tramo y prueba la más larga en móvil."
+          },
+          {
+            "votes": "11",
+            "note": "Ubica la espera y separa la hipótesis. Mantiene los nombres al abrir el tramo y revisa la etiqueta más larga en móvil."
+          }
+        ]
+      },
+      "drag": {
+        "answer": "Fijaría el nuevo orden al soltar, invalidando el cierre anterior. Al retomar la fila partiría de su posición visible y conservaría la velocidad del gesto. Añadiría botones «Subir» y «Bajar» para toque y teclado. Invertiría el movimiento al inicio y justo antes del final, también con movimiento reducido y sin evento de cierre. Pasado el plazo anterior, verificaría el último orden, el foco en la fila, los controles y la indicación de posición incluso sin animación.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Invalida el cierre previo y verifica el orden tras su plazo. Prueba botones y estado final incluso sin animación."
+          },
+          {
+            "votes": "11",
+            "note": "Invalida el cierre, comprueba el orden tras el plazo previo y prueba botones y resultado incluso sin animación."
+          }
+        ]
+      },
+      "corte": {
+        "answer": "A 24 fps, los 5 s abarcan los cuadros 0 a 119. Anclaría el corte al golpe de 2 s, cuadro 48, inicio local de la segunda toma. Compararía 47, 48, 49 y 119 en montaje y exportación, saltando y reproduciendo desde cero. Buscaría fondo expuesto, huecos o capas residuales. Sin sonido, comprobaría que el tren salga por la derecha y entre por la izquierda avanzando hacia la derecha. Con sonido, verificaría la sincronía del golpe exportado.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Contrasta los cuatro cuadros al saltar y reproducir. Comprueba dirección, fondo y sincronía en la exportación."
+          },
+          {
+            "votes": "11",
+            "note": "Compara los cuatro cuadros por salto y reproducción y verifica sentido del tren, fondo y golpe exportado."
+          }
+        ]
+      },
+      "contrato": {
+        "answer": "Rastrearía la validación desde web y exportador. Usaría la interfaz común si ya rechaza fechas imposibles. Si quitar la capa duplica validaciones, conservaría solo la comprobación compartida antes de normalizar. Compararía ambas versiones con 2024-05-15, 2024-02-29 y 2023-02-29 en ambos recorridos. Exigiría idénticos valores y efectos para las válidas. La única diferencia prevista sería rechazar la imposible según contrato, sin guardar ni exportar una fecha corregida. Repetiría el flujo original y comprobaría un consumidor intacto.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Mantiene una comprobación compartida para ambos recorridos y aísla el rechazo frente a una fecha bisiesta válida."
+          },
+          {
+            "votes": "11",
+            "note": "Comparte la comprobación y compara ambas rutas en fechas límite, aislando el rechazo como única diferencia."
+          }
+        ]
+      },
+      "informe": {
+        "answer": "Con tickets e identidades ficticias, probaría permiso vigente, otro ámbito y revocación en cola. El servidor debe comprobar recurso y ámbito al solicitar y entregar, denegando por defecto. Verificaría por separado respuesta, archivo y acceso por enlace o caché. Solo el autorizado debería recibir datos permitidos. Adjuntaría un resumen nuevo con revisión, entorno, etapa, motivo y resultado. Lo reabriría y buscaría la marca sembrada en comentarios internos también en errores. Excluiría datos privados, enlaces y credenciales.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Revalida al entregar y revisa archivo y accesos. Genera un resumen acotado y lo reabre para buscar la marca sembrada."
+          },
+          {
+            "votes": "11",
+            "note": "Revalida al entregar y revisa archivo, respuesta y accesos. Reabre el adjunto con campos definidos y busca la marca."
+          }
+        ]
+      },
+      "calculo": {
+        "answer": "Fijaría importes esperados calculados aparte según contrato, incluido un límite de redondeo. Activaría «Pagar» por rol y nombre. El doble devolvería 202 y mantendría el cobro pendiente para comprobar que «Pagado» aún no aparece. Simularía confirmación y rechazo por separado, con espera acotada y relectura sin caché. Exigiría «Pagado» solo tras confirmación y, ante rechazo, estado previo, error y opción de reintento. Verificaría que la prueba falle con el mensaje prematuro y con un redondeo alterado.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Calcula aparte y altera el redondeo para exigir un fallo. Tras el 202 contrasta ambos desenlaces mediante relectura sin caché."
+          },
+          {
+            "votes": "11",
+            "note": "Calcula aparte y exige fallo con redondeo alterado. Tras el 202 relee el estado sin caché para ambos desenlaces."
+          }
+        ]
+      },
+      "comparacion": {
+        "answer": "«En los dos primeros días, A sumó más unidades y B creció más en porcentaje». A ganó 30 unidades sobre 100 iniciales (30 %) y B ganó 20 sobre 50 (40 %). Falta el registro de B del tercer día. Contarlo como cero falsearía la comparación, así que todavía no se puede determinar quién creció más en los tres días.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Compara 30 y 20 en dos días y calcula 30 % y 40 % con sus bases. Explicita el registro ausente."
+          },
+          {
+            "votes": "11",
+            "note": "Compara los dos primeros días con 30 y 20 unidades y 30 % y 40 %, sin imputar el dato ausente."
+          }
+        ]
+      },
+      "ecos": {
+        "answer": "Para comprar la versión estable, tomaría como referencia el 8 % observado en el ensayo independiente del día 8, sin darlo por garantizado. El 40 % corresponde a la beta según el fabricante el día 1. Ambos boletines del día 10 repiten esa misma fuente. La diferencia de 32 puntos porcentuales podría depender de la versión o del método. Falta comparar ambas versiones de forma independiente con la misma métrica, base y condiciones de uso.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Identifica la nota del día 1 repetida el 10. Usa el 8 % sin garantía y pide igualdad de métrica, base y condiciones."
+          },
+          {
+            "votes": "11",
+            "note": "Distingue la nota del día 1 de sus dos ecos del día 10. Usa el 8 % sin garantizarlo y pide pruebas comparables."
+          }
+        ]
+      },
+      "literal": {
+        "answer": "Agotar entradas",
+        "judges": [
+          {
+            "votes": "1",
+            "note": "Coincide exactamente con el texto pedido."
+          },
+          {
+            "votes": "1",
+            "note": "Devuelve exactamente el texto pedido."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,13 +1,15 @@
 ---
 disable-model-invocation: true
 name: caba-diseno
-description: Diseño de producto, interfaz y movimiento bajo pedido explícito.
+description: Dirección de arte, marca, producto, venta y movimiento a pedido.
 ---
 
-Respeta la parte aprobada y el sistema del producto. Para una edición literal, haz solo esa edición. Elige la referencia que cambie una decisión. Combínalas si el encargo cruza medios.
+En edición literal cambia solo eso y termina. Respeta lo aprobado. Si existe references/gusto.local.json, consulta `python3 -I scripts/gusto.py ver` aquí. Manda el encargo.
 
-- [Interfaz](references/ui.md) para composición, decisiones y estados de pantalla.
-- [Interacción](references/motion.md) para gestos, transiciones y continuidad.
-- [Motion graphics](references/video.md) para relato, audio y exportación por fotogramas.
+Antes de programar una web nueva o un rediseño sigue [dirección](references/direccion.md). Para vender usa también [compra](references/compra.md). Abre solo lo pertinente.
 
-Aplica el criterio en la entrega. Distingue lo que viste funcionar de lo que propones probar.
+- [Arte](references/arte.md) · [Interfaz](references/ui.md)
+- [Controles](references/controles.md) · [Movimiento](references/motion.md)
+- [Mapa](references/mapa.md) · [Video](references/video.md)
+
+Ante críticas lee [preferencias](references/gusto.md).

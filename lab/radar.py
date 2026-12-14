@@ -8,16 +8,18 @@ from urllib.error import HTTPError
 
 from . import github as gh
 from .build import LOCK, ROOT, canonical, read
-from .synthesis import digest, observe, patch, synthesize
+from .synthesis import digest, normalized_text, observe, patch, synthesize
 
 
 def assess(row, rev, body, license_body):
     """A revision alone isn't a content change. License or lost evidence blocks it."""
     if digest(license_body) != row['license_sha256']:
         return 'license', None
-    if digest(body) == row['sha256']:
-        return 'same', None
     text = body.decode('utf-8')
+    if digest(body) == row['sha256']:
+        if row['anchor'].casefold() not in text.casefold() or len(body) != row['size']:
+            return 'pin-mismatch', None
+        return 'same', None
     if row['anchor'].casefold() not in text.casefold():
         return 'anchor', None
     if not 0.6 <= len(body) / row['size'] <= 1.7 or '\0' in text:
@@ -28,8 +30,14 @@ def assess(row, rev, body, license_body):
 
 
 def sample(repo, rev, path, data, license_id):
+    hits = observe(data)
+    lines = normalized_text(data).split('\n')
+    passages = {}
+    for ident, (a, b) in hits.items():
+        normalized = ' '.join(' '.join(lines[a - 1:b]).casefold().split())
+        passages[ident] = digest(normalized.encode())
     return dict(repo=repo, commit=rev, path=path, license=license_id, sha256=digest(data),
-                url=f'https://github.com/{repo}/blob/{rev}/{path}', hits=observe(data))
+                url=f'https://github.com/{repo}/blob/{rev}/{path}', hits=hits, passages=passages)
 
 
 def reason(error):
@@ -53,7 +61,11 @@ def scan(rows):
             license_body = gh.raw(repo, rev, row['license_path'])
             status, proposal = assess(row, rev, body, license_body)
             if status in ('same', 'review'):
-                sources.append(sample(repo, rev, row['path'], body, row['license']))
+                if not row.get('watch_only'):
+                    sources.append(sample(repo, rev, row['path'], body, row['license']))
+                elif status == 'review':
+                    status, proposal = 'manual', None
+                    issues.append(row['name'] + ' / manual')
             else:
                 issues.append(row['name'] + ' / ' + status)
         except ERRORS as exc:
@@ -100,9 +112,9 @@ def scan(rows):
         if key not in ('known', 'metadata', 'budget', 'no-document'):
             issues.append(f'Discovery / {key} × {count}')
     drafts = synthesize(sources)
-    supported = {d['id'] for d in drafts}
+    supported = {(url.partition('#')[0], d['id']) for d in drafts for _, url in d['evidence']}
     for c in candidates:
-        c['corroborated'] = sorted(supported.intersection(c['hits']))
+        c['corroborated'] = sorted(key for key in c['hits'] if (c['url'], key) in supported)
     candidates.sort(key=lambda r: (-len(r['corroborated']), -len(r['hits']), r['repo']))
     return dict(checked=checks, candidates=candidates, skipped=dict(reasons),
                 issues=issues, drafts=drafts, changes=changes)

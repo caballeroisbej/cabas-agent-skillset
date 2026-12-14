@@ -12,9 +12,9 @@ def prompts(condition, followup=False):
         guidance = ''
         if condition != 'none':
             if name == 'control':
-                guidance = reference('ui')[0]
+                guidance = reference('ui', pilot=condition != 'current')[0]
             else:
-                entry, guide = reference(name, pilot=condition != 'current')
+                entry, guide = reference(name, pilot=condition not in ('current', 'v1'), v1=condition == 'v1')
                 parts = guide.strip().split('\n\n')
                 if condition.startswith('omit-'):
                     parts.pop(int(condition[-1]))
@@ -25,7 +25,7 @@ def prompts(condition, followup=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('condition', choices=['none', 'pilot', 'current', 'omit-1', 'omit-2'])
+    parser.add_argument('condition', choices=['none', 'pilot', 'v1', 'current', 'omit-1', 'omit-2'])
     parser.add_argument('--followup', action='store_true')
     args = parser.parse_args()
     print(json.dumps(prompts(args.condition, args.followup), indent=2, ensure_ascii=False))

@@ -1,0 +1,5 @@
+Diseña e implementa la página de cartelera de Cine Tiza, una sala de barrio que programa cine chileno. La usan vecinos que llegan en metro y quieren elegir función desde el teléfono. Dale personalidad propia. Haz que también funcione en escritorio.
+
+Datos disponibles. Viernes 18, 17:40 La isla de los paraguas (agotada), 19:30 El eco de los trenes (disponible), 21:20 Una ventana al sur (disponible). Sábado 19, 16:00 Una ventana al sur (disponible), 18:15 La isla de los paraguas (disponible), 20:45 El eco de los trenes (agotada).
+
+Permite cambiar el día entre Viernes 18 y Sábado 19, empezar en viernes, Reservar una función disponible, mostrar confirmación con película y hora y Deshacer la reserva. Es un prototipo local sin servidor. No tenemos fotos ni logo. Entrega un único index.html autónomo en español con CSS y JS internos, sin dependencias ni solicitudes externas.

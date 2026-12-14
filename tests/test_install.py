@@ -71,3 +71,30 @@ class Installer(unittest.TestCase):
             self.assertIn('disable-model-invocation: true', (other / 'SKILL.md').read_text())
             self.assertEqual((other / 'references').resolve(), src / 'references')
             self.assertIn('name: ' + src.name, (src / 'SKILL.md').read_text())
+
+    def test_original_pair_and_research_selection(self):
+        self.invoke('--skill', 'both')
+        third = self.codex.with_name('caba-investiga')
+        self.assertFalse(third.exists())
+        self.invoke('--skill', 'caba-investiga')
+        self.assertTrue((third / 'references/evidencia.md').is_file())
+        self.assertTrue((self.claude.with_name('caba-investiga') / 'references/evidencia.md').is_file())
+        self.invoke('--skill', 'caba-investiga', '--remove')
+        self.assertTrue(self.codex.is_symlink())
+        self.assertFalse(third.is_symlink())
+
+    def test_partial_checkout_creates_no_links(self):
+        import shutil
+        copy = self.home / 'isolated'
+        for folder in ('clients', 'skills'):
+            shutil.copytree(ROOT / folder, copy / folder, symlinks=True,
+                            ignore=shutil.ignore_patterns('*.local.json', '.gusto-*'))
+        shutil.copy(ROOT / 'install.py', copy)
+        for item in ('skills/caba-diseno/agents/openai.yaml', 'clients/claude/caba-diseno/scripts',
+                     'skills/caba-investiga/references/evidencia.md', 'clients/claude/caba-repo/SKILL.md'):
+            file = copy / item
+            hidden = file.rename(file.with_suffix('.missing'))
+            result = subprocess.run(['python3', copy / 'install.py', '--skill', 'all'], env=self.env, capture_output=True)
+            self.assertNotEqual(result.returncode, 0, item)
+            self.assertFalse(self.codex.is_symlink())
+            hidden.rename(file)

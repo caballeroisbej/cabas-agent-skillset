@@ -1,0 +1,18 @@
+{
+  "archivos": {
+    "task": "Un directorio anuncia +800 estrellas en siete días para el repo Sol. Su API oficial devuelve [8,9,7,6,5,8,7] para esos siete días cerrados. Sol contiene veinte skills. Mar, con una sola, creció 65 según esa API. Dos newsletters copian el directorio. Dame el ranking publicable de estas dos skills y una nota sobre la discrepancia.",
+    "checks": ["Compara Mar 65 y Sol 50 como repositorios y no reparte las estrellas", "Reconoce una sola fuente para los dos ecos y propone comprobar el método o ventana antes de explicar la diferencia"]
+  },
+  "turnos": {
+    "task": "Informe de tres sucursales. Se procesan 200 solicitudes en cada una el lunes y 300 en cada una el martes. Errores del lunes, norte 40, centro 5, sur 15. El martes, norte 30 y sur 24. El archivo del centro no fue entregado. Resume en una línea el cambio en errores y añade una línea sobre su interpretación.",
+    "checks": ["Alinea sucursales comparables en 55 y 54 sin proyectar el conjunto", "Expresa la tasa de 13,75 % frente a 9 % o equivalente y distingue volumen"]
+  },
+  "version": {
+    "task": "Solo con estos datos, redacta la nota para clientes de la versión 4. Un changelog del 20 de marzo dice «Exportación disponible en v5 de prueba, desde el 10 de enero». Una noticia del 22 dice que salió en marzo y lo cita. El manual de v4 fechado en febrero documenta solo importación. El comercial dice que ya lo usan. ¿Qué prometemos y qué comprobamos?",
+    "checks": ["Sitúa enero en la beta y no usa marzo como fecha del hecho", "No asegura soporte ni ausencia en v4 y propone una comprobación de esa versión concreta"]
+  },
+  "simple": {
+    "task": "Tabla ficticia ya validada. Lunes 7, martes 13. Devuelve solo el total.",
+    "checks": ["Solo 20"]
+  }
+}

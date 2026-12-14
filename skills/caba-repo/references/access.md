@@ -1,5 +1,5 @@
 # Permisos y datos
 
-**Frontera.** Sigue un recurso desde la solicitud hasta su entrega. Anota quién decide, qué operación autoriza y en qué ámbito. Exige autorización del servidor sobre el recurso concreto, con denegación por defecto. Si hay colas, enlaces o caché, identifica dónde un permiso anterior puede quedar obsoleto y revalida al entregar.
+**Frontera.** Sigue el recurso desde la solicitud hasta la entrega. Anota quién decide, qué operación permite y en qué ámbito. Exige autorización del servidor sobre el recurso concreto, con denegación por defecto. En colas, enlaces o cachés revalida al entregar si un permiso puede haber caducado.
 
-**Evidencia.** En un entorno aislado usa identidades ficticias. Contrasta acceso permitido, otro ámbito y permiso retirado durante la operación. Verifica la ausencia de datos y efectos no autorizados además de la respuesta. Registra identificador de correlación, etapa y motivo sin contenido privado, enlaces de descarga ni credenciales.
+**Evidencia.** Con identidades ficticias y datos aislados, contrasta permiso vigente, otro ámbito y retirada durante la espera. Comprueba respuesta, datos y efectos por una vía independiente. Para el informe genera un adjunto nuevo solo con campos permitidos, como etapa y motivo. Reabre el resultado y busca una marca ficticia puesta en un campo excluido. Revisa también los errores. Evita datos privados, enlaces de descarga y credenciales.

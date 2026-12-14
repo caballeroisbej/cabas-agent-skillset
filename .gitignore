@@ -5,3 +5,5 @@ __pycache__/
 .env*
 out/
 *.zip
+/skills/caba-diseno/references/gusto.local.json
+/skills/caba-diseno/references/.gusto-*

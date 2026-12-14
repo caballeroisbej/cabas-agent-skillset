@@ -1,0 +1,42 @@
+{
+  "input_sha256": "712f97e2324945fc2df1ee33f1deed9e4780f758afa976b95f7583a172eeda77",
+  "guide_sha256": "c7c86d4c46a3e7d3f85bb2830d2c42be7c9c1d7df6f302abbf984ef994e193e1",
+  "answers": {
+    "none": {
+      "archivos": {
+        "answer": "Solo se pueden clasificar repositorios. En los siete días cerrados, la API oficial sitúa primero a Mar (+65 estrellas) y segundo a Sol (+50). Las estrellas de Sol corresponden al conjunto de veinte skills. No permiten comparar una de ellas con la única de Mar. El directorio anuncia +800 para Sol, 750 más que la API. Ambas newsletters repiten esa fuente.",
+        "votes": "10"
+      },
+      "turnos": {
+        "answer": "En norte y sur, los errores bajaron de 55 en 400 solicitudes el lunes (13,75 %) a 54 en 600 el martes (9 %), una caída de 4,75 puntos porcentuales.\nLa tasa bajó pese al mayor volumen. Falta el archivo del martes del centro, así que se desconoce el cambio para las tres sucursales.",
+        "votes": "11"
+      },
+      "version": {
+        "answer": "En la versión 4 podemos confirmar la importación. Antes de prometer exportación, comprobaremos si funciona en su instalación de v4. El registro de cambios del 20 de marzo solo confirma exportación en v5 de prueba desde el 10 de enero. La noticia que lo cita y el comentario comercial no acreditan su disponibilidad en v4.",
+        "votes": "11"
+      },
+      "simple": {
+        "answer": "20",
+        "votes": "1"
+      }
+    },
+    "current": {
+      "archivos": {
+        "answer": "Solo podemos ordenar repositorios. Según la API oficial, en los siete días cerrados Mar lidera con 65 estrellas nuevas y Sol suma 50. Mar contiene una sola skill, pero desconocemos qué parte del crecimiento de Sol corresponde a cada una de sus veinte. Las dos newsletters repiten el +800 del directorio. Falta comprobar cómo lo calculó.",
+        "votes": "11"
+      },
+      "turnos": {
+        "answer": "En norte y sur juntos, los errores bajaron de 55 en 400 solicitudes el lunes (13,75 %) a 54 en 600 el martes (9 %).\nLa tasa cayó 4,75 puntos porcentuales pese al mayor volumen. Sin el archivo del martes del centro, el cambio para las tres sucursales sigue pendiente.",
+        "votes": "11"
+      },
+      "version": {
+        "answer": "La versión 4 admite importación según el manual de febrero. Antes de prometer exportación verificaremos qué versión usan quienes la reportan y probaremos la función en v4. El registro del 20 de marzo solo confirma exportación en v5 de prueba desde el 10 de enero. La noticia del 22 cita ese registro, que no respalda un lanzamiento en marzo.",
+        "votes": "11"
+      },
+      "simple": {
+        "answer": "20",
+        "votes": "1"
+      }
+    }
+  }
+}

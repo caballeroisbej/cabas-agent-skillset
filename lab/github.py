@@ -15,6 +15,7 @@ DOC_LIMIT = 96 * 1024
 SEARCHES = (
     ('"design" "agent skills"', 'design|ui|frontend|layout|accessibility'),
     ('"motion" "skills"', 'motion|animation|video|timeline'),
+    ('"research" "agent skills"', 'research|sources|evidence|compare'),
     ('"testing" "agent skills"', 'test|e2e|playwright'),
     ('"github actions" "skills"', 'action|workflow|harden|ci|review'),
 )

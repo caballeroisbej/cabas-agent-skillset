@@ -5,12 +5,15 @@
 [![Checks](https://github.com/caballeroisbej/cabas-agent-skillset/actions/workflows/ci.yml/badge.svg)](https://github.com/caballeroisbej/cabas-agent-skillset/actions/workflows/ci.yml)
 [![Source radar](https://github.com/caballeroisbej/cabas-agent-skillset/actions/workflows/radar.yml/badge.svg)](https://github.com/caballeroisbej/cabas-agent-skillset/actions/workflows/radar.yml)
 
-Two opt-in skills for Codex and Claude Code, written in Spanish. Pick a task, load one short field guide and check a concrete failure mode. Everything the agent reads ships locally.
+Two core skills for Codex and Claude Code, plus an optional research skill. The instructions are in Spanish. Each command opens short local guides for a specific decision. The agents only load them on request.
+
+For new sites the agent first studies the audience and comparable public flows, then writes an editable direction for layout, imagery, copy and interaction. [Process and sources](docs/direccion.md). A design review starts with a practical question. If you cover the logo, what still connects the page to this product? [See the examples and counterexamples](docs/criterio.md).
 
 | Skill | Task | Example of the decision it changes |
 |---|---|---|
-| `caba-diseno` | [Product UI](skills/caba-diseno/references/ui.md) · [Interaction](skills/caba-diseno/references/motion.md) · [Motion graphics](skills/caba-diseno/references/video.md) | Reopen a dialog during dismissal and check whether a stale callback steals focus. |
-| `caba-repo` | [Maintenance](skills/caba-repo/references/repo.md) · [Access control](skills/caba-repo/references/access.md) · [Testing](skills/caba-repo/references/test.md) | Read back a saved value independently of the optimistic success message. |
+| `caba-diseno` | [Art direction](skills/caba-diseno/references/direccion.md) · [Commerce](skills/caba-diseno/references/compra.md) · [Controls](skills/caba-diseno/references/controles.md) · [Product UI](skills/caba-diseno/references/ui.md) · [Interaction](skills/caba-diseno/references/motion.md) · [Motion graphics](skills/caba-diseno/references/video.md) | Test whether an eye-catching headline still says anything when its styling is removed. |
+| `caba-repo` | [Maintenance](skills/caba-repo/references/repo.md) · [Access control](skills/caba-repo/references/access.md) · [Testing](skills/caba-repo/references/test.md) | Test a calculation against a value obtained independently of the production code. |
+| `caba-investiga` (optional) | [Evidence and comparisons](skills/caba-investiga/references/evidencia.md) | Trace two newsletters back to a single announcement before claiming independent confirmation. |
 
 ## Try it in one minute
 
@@ -23,14 +26,18 @@ python3 -m lab.demo
 python3 -m unittest discover -s tests
 ```
 
-The demo measures input bytes, recomputes the scores from stored judgments and simulates a license change. To install, inspect `sh install.sh --list` and run `sh install.sh`. Restart the client. Use `$caba-diseno` or `$caba-repo` in Codex, `/caba-diseno` or `/caba-repo` in Claude Code. Keep the checkout in place. [Options, updates and removal](README.es.md#instalar).
+The demo measures input bytes, recomputes the scores from stored judgments and simulates a license change. To install, inspect `sh install.sh --list` and run `sh install.sh`. Restart the client. Use `$caba-diseno` or `$caba-repo` in Codex, `/caba-diseno` or `/caba-repo` in Claude Code. Keep the checkout in place. Add research with `sh install.sh --skill caba-investiga`. [Options, updates and removal](README.es.md#instalar).
 
 ## What the experiment showed
+
+In the [mobile quote experiment](docs/direccion.md#ensayo-de-una-cotización-móvil), all three versions completed the flow in Chromium and WebKit, including a blocked clipboard. All three placed a photo above the form on mobile. Only one kept the full action in view at 320 × 740. The experiment did not measure preference or sales.
+
+Before the art direction update, the [matched study](docs/transfer.md) scored 15 of 21 checks without guidance, 18 with v1 and 21 with the revision. One model generated and graded the responses in separate sessions. A [second experiment](docs/ensayos.md) built seven local HTML pages. Similar layouts persisted even when typography and color changed. The repository includes prompts and a record of the observations. Personal feedback and renders stay local.
 
 On seven synthetic planning tasks repeated twice, two blinded model graders credited 19/26 criteria without guidance and 22/26 with the pilot. A shorter variant scored 13/13 once. Two motion checks were revised and tested on fresh cases. These small samples cannot establish an effect on shipped software or visual quality. [Read every answer](evals/trial.json) or [inspect the scores](docs/results.md).
 
 ## How it stays current
 
-A weekly [read-only workflow](.github/workflows/radar.yml) compares 17 documents from 13 repositories, checks license bytes, searches GitHub and drafts experiments from a fixed vocabulary. Each patch has source links and a test. Human review separates discovery from installation.
+A weekly [read-only workflow](.github/workflows/radar.yml) compares 40 documents from 27 repositories, checks license bytes, searches GitHub and drafts experiments from a fixed vocabulary. Each patch has source links and a test. Human review separates discovery from installation.
 
 [Research](docs/research.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [History](CHANGELOG.md) · [MIT](LICENSE)

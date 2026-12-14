@@ -1,4 +1,6 @@
-# Decisiones de diseño del sistema
+# Decisiones iniciales de diseño del sistema
+
+Esta página conserva el alcance del piloto. La [revisión de veinte proyectos](criterio.md) documenta los cambios posteriores.
 
 ## Punto de partida
 

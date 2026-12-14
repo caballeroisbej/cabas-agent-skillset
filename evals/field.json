@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-14",
+  "task": "Preparar y copiar una solicitud de cotización de un traslado después de medianoche.",
+  "model": "GPT-6",
+  "conditions": [
+    "none",
+    "revision",
+    "current"
+  ],
+  "sessions_per_condition": 1,
+  "preferences": false,
+  "inputs_sha256": "15d72cd8744fd7d323fa03e63097b54586ac9e303f6e79b3f44da0227b81ba53",
+  "revision_sha256": "f3f12ffe3265ef03b87b9f668f3d4c494ada647cc203d0a76e70cc1ecdb0cc49",
+  "shared_prompt_sha256": "84e2f039e088051d41c392a6be837b2f5e9c10b113c29627e4e461994890f63e",
+  "shared_images_sha256": [
+    "7e4617600f4c5e3e9807a194e494f2147d431961e55caf15ab23dd0538ef52c0",
+    "fa952cc9a1dd72f710e357fe86e157114d35334de7448d0b021fd524d9478c6d"
+  ],
+  "source_html_sha256": [
+    "104ce39ba5a6da9f1bdb81d5b22fb554867f8187079f8c72fb2898d6c0dba183",
+    "57910383059a00bfbf96ce3d8f82b63cce777e0aa5bb591864797b60f8cea409",
+    "f8e2c1a4b9c24a787e121c9b80327a5315d288f179631f9e56c5d1fc7103d0c1"
+  ],
+  "playwright": "1.65.1",
+  "axe_core": "4.14.0",
+  "browsers": {
+    "chromium": {
+      "version": "159.0.8154.6",
+      "standalone": 9,
+      "comparison": 9,
+      "axe_scans": 18,
+      "axe_violations": 0,
+      "review_button_visible": {
+        "320x740": 1,
+        "390x844": 3,
+        "1440x900": 3
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "standalone": 9,
+      "comparison": 9,
+      "axe_scans": 18,
+      "axe_violations": 0,
+      "review_button_visible": {
+        "320x740": 1,
+        "390x844": 3,
+        "1440x900": 3
+      }
+    }
+  },
+  "observations": [
+    "Las tres portadas móviles muestran la entrega de llaves y después el formulario.",
+    "Las tres versiones disponen la foto y el formulario en columnas en escritorio.",
+    "Se preparó una guía de marca editable antes del HTML en una de tres sesiones."
+  ],
+  "preference": null,
+  "conversion": null
+}

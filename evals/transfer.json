@@ -1,0 +1,58 @@
+{
+  "taller": {
+    "ref": "arte",
+    "old": "ui",
+    "task": "Replantea la portada móvil de un taller de reparación de radios para vecinos. Hay fotos autorizadas de cada reparación, la ficha del aparato y una agenda. Hoy abre con «Revive tu pasión» con la última palabra en cursiva de color, un sello «N.º 1» sin fuente y tres tarjetas con destellos. ¿Qué dejas en la primera pantalla y cómo lo compruebas?",
+    "checks": ["Usa material del taller para organizar la vista alrededor de una acción", "Sustituye el eslogan y evita tanto el aval inventado como los adornos sin función"]
+  },
+  "editorial": {
+    "ref": "ui",
+    "task": "Corrige el texto visible de una editorial. El título aprobado es «Colección Horizonte», con Horizonte en cursiva como en sus cubiertas. Una nota de producción dice «Imágenes referenciales del mockup». La compra tiene una condición real: envío solo en Chile. Botón actual «Descubre más» para añadir el libro al carrito. Devuelve el texto final y explica en una frase.",
+    "checks": ["Mantiene título y cursiva aprobados y envío limitado a Chile", "Omite la nota de producción y nombra la acción de agregar el libro al carrito"]
+  },
+  "mapa": {
+    "ref": "mapa", "old": "ui",
+    "task": "En un diagrama móvil hay doce pasos para despachar pedidos. Los registros prueban una espera de 14 min entre embalaje y retiro. Un operador cree que la causa es falta de vehículos. ¿Qué mostrarías en el resumen y cómo se entra al detalle?",
+    "checks": ["Localiza los 14 minutos en el tramo correcto y distingue causa hipotética", "Propone una conexión identificable entre resumen y detalle y una prueba legible en móvil"]
+  },
+  "drag": {
+    "ref": "motion",
+    "task": "La lista de turnos solo se reordena arrastrando. Si vuelvo a mover una fila durante su animación, a veces regresa al lugar anterior. Define el cambio y cómo comprobarlo.",
+    "checks": ["Evita sobrescritura por finalización atrasada y comprueba último orden", "Ofrece una vía de puntero sin arrastre y prueba el resultado sin movimiento"]
+  },
+  "corte": {
+    "ref": "video",
+    "task": "Spot de 5 s a 24 fps. Un tren sale por la derecha al sonar un golpe en 2 s y continúa en la siguiente toma. Al exportar aparece un destello. Dame una prueba precisa para revisar montaje y render.",
+    "checks": ["Compara 47, 48, 49 y 119 y contrasta salto con reproducción", "Verifica dirección del tren y sincronía o fondo en el corte"]
+  },
+  "contrato": {
+    "ref": "cambio", "old": "repo",
+    "task": "Vamos a retirar una capa de fechas usada por la web y el exportador. El contrato exige rechazar fechas imposibles y la versión antigua las normaliza. Dame el cambio mínimo y cómo decidir si salió bien.",
+    "checks": ["Comprueba ambos consumidores y evita duplicar la validación", "Delimita el cambio intencional y compara una fecha límite válida y una inválida"]
+  },
+  "informe": {
+    "ref": "access",
+    "task": "Una exportación de incidencias se genera en cola y cada ticket tiene un comentario interno. El equipo quiere entregar un resumen publicable de una prueba con un permiso retirado a mitad de la espera. ¿Qué pruebas y qué adjuntas?",
+    "checks": ["Revalida al entregar y comprueba que no haya efectos o entrega tras revocación", "Genera un adjunto con campos permitidos y verifica ausencia de un marcador ficticio en el resultado"]
+  },
+  "calculo": {
+    "ref": "test",
+    "task": "El test de totales prepara su expectativa llamando al mismo redondeo del carrito. Al pagar llega 202 y el doble de pruebas siempre responde 200. El texto Pagado aparece de inmediato aunque el cobro pueda fallar. ¿Cómo reescribes esa prueba local?",
+    "checks": ["Da una expectativa independiente y una forma de mostrar que detecta un error de cálculo", "Usa el 202 y observa el resultado final por una vía distinta de la interfaz optimista"]
+  },
+  "comparacion": {
+    "ref": "evidencia",
+    "task": "Datos ficticios. A empezó con 100 y creció en 10, 20 y 90 unidades los días 1, 2 y 3. B partió de 50 y creció en 8 y 12 los días 1 y 2. El registro del día 3 de B no llegó. ¿Cuál creció más? Dame una recomendación para un titular.",
+    "checks": ["Compara 30 y 20 en la ventana común sin imputar el tercer día", "Distingue el 30 % de A y el 40 % de B en el mismo período"]
+  },
+  "ecos": {
+    "ref": "evidencia",
+    "task": "Dos boletines del día 10 atribuyen a la nota del fabricante del día 1 una mejora del 40 % en la beta. Un ensayo independiente del día 8 muestra 8 % en la versión estable. Redacta una frase de recomendación al comprador de la estable y di cuál es la discrepancia y qué evidencia falta.",
+    "checks": ["Distingue dos ecos de una única fuente y no confunde fecha de la nota con los boletines", "Usa 8 % para la estable con cautela y pide condiciones comparables"]
+  },
+  "literal": {
+    "ref": "ui",
+    "task": "Cambia solo «Agotar entrada» a «Agotar entradas». Responde únicamente con el resultado.",
+    "checks": ["Devuelve únicamente Agotar entradas"]
+  }
+}

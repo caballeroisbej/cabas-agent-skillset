@@ -1,12 +1,13 @@
 ---
 name: caba-repo
-description: Mantenimiento, pruebas y controles defensivos bajo pedido explícito.
+description: Mantenimiento, cambios de contrato, pruebas y controles defensivos bajo pedido explícito.
 ---
 
-Limita el trabajo al encargo y a la versión real del proyecto. Para una edición literal, haz solo esa edición. Consulta la referencia pertinente.
+Trabaja sobre la versión real del proyecto. Para una edición literal, haz solo esa edición. Elige según el riesgo.
 
-- [Cambios y CI](references/repo.md) para aislar fallos o preparar una entrega.
+- [Cambios y CI](references/repo.md) para aislar fallos y entregar.
+- [Contratos](references/cambio.md) para simplificar, migrar o revisar un diff.
 - [Permisos y datos](references/access.md) para revisar controles defensivos.
-- [Pruebas](references/test.md) para detectar éxitos aparentes en el flujo real.
+- [Pruebas](references/test.md) para detectar éxitos aparentes.
 
-Al comunicar resultados separa lo reproducido, la evidencia del arreglo y lo que sigue sin comprobar.
+Antes de declarar éxito, vincula el resultado a la revisión y al entorno comprobados. Separa evidencia local, ejecución remota y lo que sigue pendiente.

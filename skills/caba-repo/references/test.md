@@ -1,5 +1,5 @@
 # Pruebas de comportamiento
 
-**Señal.** Elige el resultado observable que se rompería aunque la pantalla siguiera pareciendo correcta. Localiza el control por rol y nombre. Espera la respuesta de la operación concreta o un estado confirmado, con reintento acotado. El tráfico periódico vuelve poco fiable esperar silencio de red.
+**Señal.** Obtén el valor esperado de un ejemplo resuelto aparte o del contrato público. Si el mismo cálculo produce el resultado y la expectativa, ambos pueden equivocarse igual. Verifica que el doble admita estados reales. En la interfaz usa rol y nombre. Espera la operación concreta o un estado confirmado con un límite. Una respuesta de aceptación puede dejar trabajo pendiente.
 
-**Contraprueba.** Si la UI se adelanta al servidor, comprueba la persistencia con una lectura nueva sin reutilizar la caché optimista. En una prueba aislada simula el rechazo de esa escritura. Verifica el mensaje, la recuperación y que se conserve el valor anterior. Si el caso de éxito también pasa con la escritura deshabilitada, la prueba mide otra cosa.
+**Contraprueba.** Confirma que la prueba detecta el fallo buscado en la base o con un cambio aislado. Para un guardado anticipado, lee de nuevo sin reutilizar la caché optimista. Simula que la escritura se rechaza y comprueba el mensaje, la recuperación y que se conserve el valor anterior. Vuelve a ejecutar el caso original y un caso cercano válido.

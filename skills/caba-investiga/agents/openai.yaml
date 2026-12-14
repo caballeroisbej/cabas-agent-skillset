@@ -1,0 +1,6 @@
+interface:
+  display_name: "Caba · Investigación"
+  short_description: "Compara cifras, tendencias y fuentes a pedido"
+  default_prompt: "Usa $caba-investiga para comparar estas opciones y comprobar los datos."
+policy:
+  allow_implicit_invocation: false

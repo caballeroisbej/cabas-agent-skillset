@@ -7,7 +7,14 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / 'lab/sources.json'
-REFS = ('ui', 'motion', 'video', 'repo', 'access', 'test')
+LEGACY = ('ui', 'motion', 'video', 'repo', 'access', 'test')
+ROUTES = {
+    'caba-diseno': ('ui', 'arte', 'direccion', 'controles', 'motion', 'video', 'mapa', 'gusto', 'compra'),
+    'caba-repo': ('repo', 'cambio', 'access', 'test'),
+    'caba-investiga': ('evidencia',),
+}
+OWNERS = {ref: skill for skill, refs in ROUTES.items() for ref in refs}
+REFS = tuple(OWNERS)
 
 
 def read(path):
@@ -18,15 +25,28 @@ def canonical(path):
     return path.read_text(encoding='utf-8')
 
 
-def reference(name, pilot=False):
-    root = ROOT / 'skills' / ('caba-diseno' if name in REFS[:3] else 'caba-repo')
-    original = ROOT / 'evals/pilot' / (name + '.md')
-    path = original if pilot and original.exists() else root / 'references' / (name + '.md')
-    return canonical(root / 'SKILL.md'), canonical(path)
+REVISION = ('ui', 'arte', 'motion', 'video', 'mapa', 'gusto', 'repo', 'cambio', 'access', 'test', 'evidencia')
 
 
-def material(pilot=False):
-    return sha256(''.join(''.join(reference(r, pilot)) for r in REFS).encode()).hexdigest()
+def reference(name, pilot=False, *, v1=False, revision=False):
+    skill = OWNERS[name]
+    if pilot or v1:
+        if name not in LEGACY:
+            raise ValueError('No archived guide for ' + name)
+        old = ROOT / 'evals/v1'
+        original = ROOT / 'evals/pilot' / (name + '.md')
+        path = original if pilot and original.exists() else old / (name + '.md')
+        return canonical(old / (skill + '.md')), canonical(path)
+    root = ROOT / 'skills' / skill
+    entry = root / 'SKILL.md'
+    if revision and skill == 'caba-diseno':
+        entry = ROOT / 'evals/revision/caba-diseno.md'
+    return canonical(entry), canonical(root / 'references' / (name + '.md'))
+
+
+def material(pilot=False, *, v1=False, revision=False):
+    names = LEGACY if pilot or v1 else REVISION if revision else REFS
+    return sha256(''.join(''.join(reference(r, pilot, v1=v1, revision=revision)) for r in names).encode()).hexdigest()
 
 
 def ledger(rows):
@@ -38,8 +58,9 @@ def ledger(rows):
     for s in rows:
         prefix = f"https://github.com/{s['repo']}/blob/{s['commit']}/"
         owner = s['repo'].split('/')[0]
+        flag = ' · solo vigilancia' if s.get('watch_only') else ''
         lines.append(f"| [{owner} · {s['name']} {s['commit'][:7]}]({prefix}{s['path']}) "
-                     f"| [{s['license']}]({prefix}{s['license_path']}) | {s['rule']} | {s['benefit']} | {s['limit']} |")
+                     f"| [{s['license']}]({prefix}{s['license_path']}){flag} | {s['rule']} | {s['benefit']} | {s['limit']} |")
     return '\n'.join(lines) + '\n\n[Normas, estudios y alternativas](research.md) · [Cómo revisar cambios](../CONTRIBUTING.md)\n'
 
 
@@ -78,12 +99,51 @@ def trial_report():
     return '\n'.join(lines) + '\n'
 
 
+def transfer_report():
+    cases = read('evals/transfer.json')
+    record = read('evals/transfer-results.json')
+    arms = ('none', 'v1', 'current')
+    runs = record['runs']
+    if (not cases or record['inputs_sha256'] != material(revision=True)
+            or record['cases_sha256'] != sha256((ROOT / 'evals/transfer.json').read_bytes()).hexdigest()):
+        raise ValueError('Guides or cases changed. Run a new transfer study.')
+    if set(runs) != set(arms) or any(set(runs[a]) != set(cases) for a in arms):
+        raise ValueError('Missing responses')
+    lines = ['# Evaluación de la revisión', '', 'Prueba anterior a la incorporación de dirección de arte y compra. [Evaluación posterior](direccion.md).', '', 'Once casos de transferencia, una sesión independiente por condición. '
+             'En cada celda, un dígito por criterio en el orden de la [rúbrica](../evals/transfer.json). '
+             'El 1 exige acuerdo de dos evaluadores sobre ambos componentes de cada criterio compuesto.', '',
+             '| Caso | Sin guía | v1 | Revisión |', '|---|---:|---:|---:|']
+    totals = [0] * len(arms)
+    disagreements = 0
+    for key, case in cases.items():
+        width = len(case['checks'])
+        scores = []
+        for index, arm in enumerate(arms):
+            item = runs[arm][key]
+            judges = item['judges']
+            if (not item['answer'].strip() or len(judges) != 2 or not width
+                    or not all(re.fullmatch('[01]' * width, j['votes']) and j['note'] for j in judges)):
+                raise ValueError('Missing evidence in ' + key)
+            a, b = (j['votes'] for j in judges)
+            bits = ''.join('1' if x == y == '1' else '0' for x, y in zip(a, b))
+            disagreements += sum(x != y for x, y in zip(a, b))
+            scores.append(bits)
+            totals[index] += bits.count('1')
+        lines.append(f'| {key} | ' + ' | '.join(scores) + ' |')
+    n = sum(len(case['checks']) for case in cases.values())
+    lines += [f'| **Total sobre {n}** | ' + ' | '.join(map(str, totals)) + ' |', '',
+              f'Desacuerdos en {disagreements} de {n * len(arms)} puntuaciones. '
+              '[Respuestas y dictámenes](../evals/transfer-results.json) · [Método y limitaciones](ensayos.md)']
+    return '\n'.join(lines) + '\n'
+
+
 def render():
-    for name in ('caba-diseno', 'caba-repo'):
+    for name in ROUTES:
         content = canonical(ROOT / 'skills' / name / 'SKILL.md')
         yield 'clients/claude/' + name + '/SKILL.md', content.replace('---\n', '---\ndisable-model-invocation: true\n', 1)
     yield 'docs/sources.md', ledger(read(LOCK))
     yield 'docs/results.md', trial_report()
+    yield 'docs/transfer.md', transfer_report()
 
 
 def main():

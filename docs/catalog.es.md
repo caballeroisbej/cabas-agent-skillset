@@ -1,3 +1,5 @@
+> Documento histórico del pack anterior; no describe la instalación actual. Consulta el README principal.
+
 # Catálogo de skills
 
 Este archivo es para personas: el agente no lo lee. Cada skill pública viene del repositorio de su autor, fijada en [`manifest/skills.tsv`](../manifest/skills.tsv). No hace falta nombrar la skill: describe la tarea y las reglas de ruteo eligen. "Pídelo así" muestra una frase que la activa.
@@ -12,13 +14,6 @@ Este archivo es para personas: el agente no lo lee. Cada skill pública viene de
 |---|---|---|---:|
 | `ui-convergence` | Lleva la lista conservar / corregir / pendiente / fuera de alcance y convierte el feedback visual en comprobaciones: explora → refina → converge | Iterando una UI con feedback | ~480 |
 | `honest-delivery` | Que lo que muestra la UI sea verdad y que se revise la experiencia real antes de decir "listo" | Al mostrar progreso, resultados o demos, o al cerrar | ~430 |
-
-### Método (obra/superpowers)
-
-| Skill | Qué hace | Pídelo así | Cuerpo |
-|---|---|---|---:|
-| `brainstorming` | Aclara intención, requisitos y diseño antes de programar | "Quiero agregar X, ayúdame a definirlo antes de programar" | ~2.700 |
-| `systematic-debugging` | Reproduce, aísla la causa y corrige sin parches a ciegas | "Esto falla con este error, encuentra la causa" | ~2.600 |
 
 ### Diseño e interfaz
 

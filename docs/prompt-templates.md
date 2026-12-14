@@ -1,5 +1,7 @@
 # Prompt templates
 
+For design work, explicitly request `$skillset-desarrollo` in Codex or `/skillset-desarrollo` in Claude Code. See the [setup guide](../README.md).
+
 Templates for the most common requests. Replace the fields in braces and use only the block you need. You don't have to paste them whole: they also work as a checklist of what is worth saying. Spanish version: [prompt-templates.es.md](prompt-templates.es.md).
 
 ## 1. Compact product brief

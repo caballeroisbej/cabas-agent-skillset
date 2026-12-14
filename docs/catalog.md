@@ -1,3 +1,5 @@
+> Documento histórico del pack anterior; no describe la instalación actual. Consulta el README principal.
+
 # Skill catalog
 
 This file is for people; the agent does not read it. Every public skill comes from its author's repository, pinned in [`manifest/skills.tsv`](../manifest/skills.tsv). You never need to name a skill: describe the task and the routing rules pick it. "Ask like this" shows a request that triggers it.
@@ -12,13 +14,6 @@ Body sizes are approximate tokens loaded only when the skill is used. In Claude 
 |---|---|---|---:|
 | `ui-convergence` | Keeps a keep / fix / pending / out-of-scope list and turns visual feedback into checks: explore → refine → converge | Iterating a UI with feedback | ~480 |
 | `honest-delivery` | Makes what the UI shows true and checks the real experience before saying "done" | Showing progress, results or demos, or closing a task | ~430 |
-
-### Method (obra/superpowers)
-
-| Skill | What it does | Ask like this | Body |
-|---|---|---|---:|
-| `brainstorming` | Clarifies intent, requirements and design before code | "I want to add X, help me define it before coding" | ~2,700 |
-| `systematic-debugging` | Reproduce, isolate the cause, fix without blind patches | "This fails with this error, find the cause" | ~2,600 |
 
 ### Design and UI
 

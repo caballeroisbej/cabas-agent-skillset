@@ -1,6 +1,6 @@
 # Security
 
-Skills run with the same permissions as your agent. This repository installs third-party skills from their original repositories, pinned to reviewed commits.
+Skills run with the same permissions as your agent. The installer links local entries for Codex and Claude Code. Review the [bundled sources](skills/skillset-desarrollo/references/fuentes.md) and installer changes before running it.
 
 ## Review policy for each pinned commit
 

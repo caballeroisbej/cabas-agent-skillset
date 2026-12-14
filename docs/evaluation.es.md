@@ -1,6 +1,8 @@
+> Documento histórico del pack anterior; no describe la instalación actual. Consulta el README principal.
+
 # Auditoría del skillset (17-10-2026)
 
-> **Nota (19-10-2026):** este documento describe la versión v0 (42–54 skills). El núcleo actual, sus costos y resultados están en el [README](../README.es.md#costo-y-precisión-medido-el-19-10-2026) y en el [catálogo](catalog.es.md).
+> **Nota (19-10-2026):** este documento describe la versión v0 (42–54 skills). Los resultados corresponden al [catálogo histórico](catalog.es.md). La [instalación actual](../README.es.md) utiliza otro mecanismo.
 
 La hice instalando todo en una carpeta temporal, con 54 skills públicas y 3 propias, y probando el ruteo con Claude Code 2.1.287 real.
 

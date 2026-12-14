@@ -1,5 +1,7 @@
 # Plantillas de pedidos
 
+Para activar la skill pide `$skillset-desarrollo` en Codex o `/skillset-desarrollo` en Claude Code. Consulta la [guía de uso](../README.es.md).
+
 Plantillas para los pedidos más frecuentes. English: [prompt-templates.md](prompt-templates.md). Cambia los campos entre llaves y usa solo el bloque que corresponde. No hace falta pegarlas enteras: también sirven como lista de lo que conviene decir.
 
 ## 1. Encargo compacto de producto

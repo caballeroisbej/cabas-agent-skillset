@@ -1,0 +1,6 @@
+interface:
+  display_name: "Skillset de desarrollo"
+  short_description: "Diseño, producto y motion bajo pedido"
+  default_prompt: "Usa $skillset-desarrollo para este encargo."
+policy:
+  allow_implicit_invocation: false

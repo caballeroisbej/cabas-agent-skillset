@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+The installer now links one explicit skill for Codex and Claude Code. It preserves earlier installations, removes the legacy routing block and tests migration in a temporary home. See the [setup guide](README.es.md) and [local checks](CONTRIBUTING.md).
+
+## Legacy routing pack
+
+The following entries describe the previous installer and its retired automation.
+
 ### Added
 - Repository layout: `manifest/`, `routing/`, `hooks/`, `skills/`, `scripts/`, `tests/`, `docs/`, CI.
 - Name-only listing in Claude Code: the installer sets the pack's skills to `"name-only"` in `skillOverrides`, so each one costs ~8 tokens per message instead of its full description. `--full-descriptions` turns it off. Measured fixed cost: +3.2% per message (was ~+19%).

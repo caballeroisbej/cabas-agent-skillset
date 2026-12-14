@@ -9,10 +9,22 @@ from .build import REFS, reference
 # Two cues within a short passage provide a lead for a falsifiable experiment.
 # A lead is not an endorsement. Even a negation could match.
 IDEAS = {
+    'last-input': ('motion', r'\b(?:revers\w*|interrupt\w*)\b', r'last (?:click|input)|focus|cancel|trigger',
+                   'Incluye una secuencia de tres cambios de dirección y comprueba que prevalezca la última orden.',
+                   'Invierte la trayectoria dos veces antes de que termine la primera transición y revisa el foco.'),
+    'regression': ('test', r'\bregression\b', r'contract|broken|input|reproduc|test case',
+                   'Convierte la condición exacta del fallo documentado en una entrada mínima y añade un caso vecino válido.',
+                   'La corrección debe resolver el ejemplo roto y preservar el resultado del caso vecino.'),
+    'fixture': ('test', r'\bmock(?:s|ed|ing)?\b', r'fixture|assert|implementation|unit under test',
+                'Comprueba que la expectativa se calcula por una vía distinta del doble de prueba.',
+                'Sustituye el dato simulado por otro válido sin tocar la expectativa. El resultado debe poder contradecirla.'),
+    'pinning': ('repo', r'\b(?:pinning|pinned|pin)\b', r'commit|github action|sha\b',
+                'Para rotar una acción, verifica que el commit pertenezca al proyecto mantenedor y anota su etiqueta.',
+                'Contrasta el SHA del workflow con la etiqueta publicada y repite el job en un entorno de prueba.'),
     'focus-return': ('motion', r'\bfocus\b', r'\b(?:escape|trigger|modal|dialog|return focus|restore focus)\b',
                      'Si desaparece el disparador al cerrar, dirige el foco a una acción vecina todavía válida.',
                      'Elimina la fila que abrió el diálogo. Al cerrarlo, Tab debe continuar dentro de la lista.'),
-    'reduced': ('motion', r'reduced[ -]motion', r'animation|transition|transform',
+    'reduced': ('motion', r'reduced[ -]motion', r'animation|transition|transform|overshoot|decorative loops',
                 'Con movimiento reducido, verifica también la ruta sin eventos de fin de transición.',
                 'Abre y cierra con duración cero. Ningún control debe quedar bloqueado.'),
     'overflow': ('ui', r'truncat|overflow|\bwrap\b', r'\btext\b|long (?:name|word)|label',

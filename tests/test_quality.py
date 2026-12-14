@@ -36,8 +36,16 @@ class Quality(unittest.TestCase):
         current = read('evals/followup.json')
         self.assertEqual(current['inputs_sha256'], material(),
                          'Re-evaluate changed instructions before updating the evidence')
-        self.assertEqual([sum(v['votes'].count('1') for v in r.values())
-                          for r in current['runs'].values()], [2, 3, 4])
+        for run in current['runs'].values():
+            self.assertEqual(set(run), set(current['cases']))
+            for case, observation in run.items():
+                self.assertRegex(observation['votes'], r'^[01]{2}$')
+                self.assertTrue(observation['answer'] and observation['note'])
+        for case in current['cases']:
+            prior = current['runs']['pilot'][case]['votes']
+            revision = current['runs']['revision'][case]['votes']
+            for old, new in zip(prior, revision):
+                self.assertGreaterEqual(new, old, f'Review observed regression in {case}')
         self.assertNotEqual(material(True), material())
         self.assertTrue(all(not i['guide'] for i in prompts('none').values()))
         for ref in REFS:

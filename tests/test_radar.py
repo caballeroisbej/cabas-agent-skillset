@@ -125,3 +125,16 @@ class Radar(unittest.TestCase):
         self.assertTrue(result['issues'])
         self.assertIn('HTTP 403', result['issues'][0])
         self.assertFalse(result['candidates'])
+
+    def test_comparison_surfaces_new_independent_evidence(self):
+        item = dict(private=False, archived=False, fork=False, full_name='org/sample',
+                    license={'spdx_id': 'MIT'})
+        files = {ROW['path']: OLD, ROW['license_path']: b'MIT',
+                 'demo/SKILL.md': b'Reduced motion disables overshoot.'}
+        with patch.object(gh, 'discover', return_value=[item]), patch.object(gh, 'active', return_value=True), \
+                patch.object(gh, 'head', return_value=REV), patch.object(gh, 'pick', return_value='demo/SKILL.md'), \
+                patch.object(gh, 'raw', side_effect=lambda repo, rev, path: files[path]):
+            result = scan([ROW])
+        self.assertEqual(len(result['candidates']), 1)
+        self.assertEqual(result['candidates'][0]['corroborated'], ['reduced'])
+        self.assertEqual(result['drafts'][0]['owners'], 2)

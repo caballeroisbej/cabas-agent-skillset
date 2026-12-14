@@ -99,9 +99,13 @@ def scan(rows):
     for key, count in reasons.items():
         if key not in ('known', 'metadata', 'budget', 'no-document'):
             issues.append(f'Discovery / {key} × {count}')
-    candidates.sort(key=lambda r: (-len(r['hits']), r['repo']))
+    drafts = synthesize(sources)
+    supported = {d['id'] for d in drafts}
+    for c in candidates:
+        c['corroborated'] = sorted(supported.intersection(c['hits']))
+    candidates.sort(key=lambda r: (-len(r['corroborated']), -len(r['hits']), r['repo']))
     return dict(checked=checks, candidates=candidates, skipped=dict(reasons),
-                issues=issues, drafts=synthesize(sources), changes=changes)
+                issues=issues, drafts=drafts, changes=changes)
 
 
 def render(result):
@@ -118,6 +122,7 @@ def render(result):
     lines += [f"Exclusiones y errores · {dict(result['skipped'])}", '']
     for c in result['candidates']:
         hits = ', '.join(c['hits']) or 'sin señales'
+        hits += f" · {len(c['corroborated'])} con contraste"
         lines.append(f"- [{c['repo']}]({c['url']}) · {c['license']} · {hits}")
     lines += ['', '## Archivos vigilados', '', '| Regla | Fuente | Resultado |', '|---|---|---|']
     for c in result['checked']:

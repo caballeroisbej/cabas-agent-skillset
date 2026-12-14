@@ -1,26 +1,70 @@
-# Skillset de Caba
+# Caba’s Agent Skills
 
-[Ejemplos de pedidos](docs/prompt-templates.es.md) · [Historial de cambios](CHANGELOG.md)
+[Inicio](README.md) · [Fuentes y licencias](docs/sources.md) · [Investigación](docs/research.md) · [Resultados](docs/results.md)
 
-[Pruebas locales](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Fuentes](skills/skillset-desarrollo/references/fuentes.md)
+Dos comandos para pedir criterio adicional cuando lo necesitas. Cada uno abre una guía breve según el problema. Puedes leer las seis sin instalar nada.
 
-Una skill de uso explícito para combinar criterio de producto, diseño original y movimiento según cada encargo. No instala hooks, no añade instrucciones globales y no enruta todos los mensajes.
+| En Codex | En Claude Code | Elige según la decisión |
+|---|---|---|
+| `$caba-diseno` | `/caba-diseno` | [Interfaz](skills/caba-diseno/references/ui.md), [interacción](skills/caba-diseno/references/motion.md) o [motion graphics](skills/caba-diseno/references/video.md) |
+| `$caba-repo` | `/caba-repo` | [Cambios y CI](skills/caba-repo/references/repo.md), [permisos](skills/caba-repo/references/access.md) o [pruebas](skills/caba-repo/references/test.md) |
 
-## Uso
+## Cómo pedirlo
 
-En Codex escribe **`$skillset-desarrollo`** o pide «usa el skillset». En Claude Code usa **`/skillset-desarrollo`** o pide explícitamente que use el skillset. Incluye el encargo y cualquier referencia importante.
+```text
+$caba-diseno Ocupa la skill de diseño en esta pantalla. Conserva el buscador.
+Quiero distinguir qué tren me permite llegar antes de las 9 aunque falte el andén.
 
-La skill consulta solo las fuentes útiles para el trabajo: preferencias de Caba, frontend-design de Anthropic, principios de motion-design de LottieFiles y guías oficiales de GSAP. Cuando estén disponibles también puede consultar skills individuales como impeccable, animate, motion y prototype. Las referencias incluidas no se activan solas ni instalan dependencias de los proyectos.
+$caba-diseno Revisa la pieza a 25 fps. La locución va a cambiar.
+Define cómo mover el corte sin tener que retocar todas las capas.
 
-## Instalar o actualizar
-
-```bash
-bash install.sh --list
-bash install.sh
+$caba-repo Este test de guardado pasa incluso cuando falla la escritura.
+Corrígelo con datos ficticios y comprueba que la prueba detecte el fallo.
 ```
 
-El instalador enlaza la skill de Codex y su entrada compatible con Claude Code desde esta carpeta. Ambas comparten las mismas referencias. Si ya existe otra versión en ese nombre, la preserva en una carpeta de respaldo fuera de las carpetas activas. Retira los bloques de ruteo anteriores del pack si existen y el hook anterior de Claude sin modificar otros hooks. Reinicia los agentes después de instalar.
+En Claude Code empieza con la barra. Para garantizar la activación escribe el comando explícito en ambos clientes. Una petición en lenguaje natural por sí sola depende del agente. Cada guía conserva el alcance de la tarea, sin instalar herramientas ni añadir instrucciones a sesiones futuras.
 
-Para instalar en uno solo: `bash install.sh --agents codex` o `bash install.sh --agents claude-code`. Para desconectar los enlaces creados: `bash uninstall.sh`. No elimina skills individuales existentes.
+## Instalar
 
-Las referencias externas están fijadas a commits y su procedencia aparece en `skills/skillset-desarrollo/references/fuentes.md`. Los documentos y manifiestos del pack anterior son históricos y no forman parte del instalador actual. Las reglas de ruteo, el gate y sus pruebas fueron retirados.
+Con Git y Python 3.10 o posterior en macOS o Linux, desde una ubicación estable.
+
+```sh
+git clone https://github.com/caballeroisbej/cabas-agent-skillset.git
+cd cabas-agent-skillset
+sh install.sh --list
+sh install.sh
+```
+
+Para instalar solo diseño en Codex usa `sh install.sh --agent codex --skill caba-diseno`. Se admiten `--agent claude` y `--skill caba-repo`. Reinicia el cliente después de cambiar el catálogo.
+
+El instalador enlaza las entradas en `~/.agents/skills` para Codex y `~/.claude/skills` para Claude Code, respetando `CLAUDE_CONFIG_DIR`. Conserva esta carpeta porque los enlaces apuntan a ella. Una colisión impide la instalación. Las instrucciones de uso explícito están en `agents/openai.yaml` y en la cabecera de cada entrada de Claude. No hay hooks ni cambios de preferencias.
+
+Si vienes de la versión de un solo comando, usa su desinstalador desde la copia anterior antes de retirarla. Las dos entradas actuales tienen nombres nuevos. La instalación nunca borra versiones anteriores.
+
+## Actualizar y retirar
+
+Revisa los cambios antes de actualizar la copia que utilizan tus agentes.
+
+```sh
+git fetch origin
+git diff HEAD..origin/main -- skills clients install.py
+git merge --ff-only origin/main
+python3 -m lab.build --check
+sh install.sh --list
+```
+
+Al actualizar en el mismo directorio los enlaces siguen vigentes. Para desconectar ambas skills usa `sh uninstall.sh`. Los mismos filtros de agente y skill sirven para quitar solo una. El desinstalador solo retira enlaces a esta copia.
+
+## Qué se actualiza en la nube
+
+Los martes a las 13:37 UTC el [radar de fuentes](https://github.com/caballeroisbej/cabas-agent-skillset/actions/workflows/radar.yml) compara texto y licencia, descubre candidatos y publica una revisión en el resumen de ejecución. El artefacto `source-review` conserva los hashes y los parches durante 35 días. Los parches son alternativas individuales. Su aplicación requiere revisión y una nueva evaluación. El proceso funciona con el Mac apagado. GitHub puede [suspender el cron tras 60 días de inactividad](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Para reactivarlo usa **Actions → source radar → Enable workflow** y luego **Run workflow**.
+
+## Demostración reproducible
+
+```sh
+python3 -m lab.demo
+python3 -m lab.trial current --followup
+python3 -m unittest discover -s tests -v
+```
+
+La demo muestra el coste en bytes, vuelve a sumar las evaluaciones archivadas y simula qué pasa cuando cambia una licencia. No consulta modelos ni descarga repositorios. [Cómo repetir el estudio](docs/evaluation.md) · [Cómo generar y revisar propuestas](CONTRIBUTING.md).

@@ -1,13 +1,9 @@
-# Security
+# Trust boundaries
 
-Skills run with the same permissions as your agent. The installer links local entries for Codex and Claude Code. Review the [bundled sources](skills/skillset-desarrollo/references/fuentes.md) and installer changes before running it.
+Installation creates local links. Review the checkout and updates as you would any instructions available to your agent. A skill grants no additional permissions. No network calls or third-party scripts are required to use these entries.
 
-## Review policy for each pinned commit
+The scheduled job has read-only repository permissions. Only the comparison step receives the short-lived GitHub token. The Python client sends it to api.github.com only. Source files come from raw.githubusercontent.com at full commit IDs without credentials. Redirects, oversized responses and unsafe paths are rejected. No external code, commands or serialized objects are evaluated. GitHub Actions are pinned to commits.
 
-- No install-time downloads piped to a shell.
-- No instructions that try to override the user or the system.
-- Network calls in scripts are listed and justified in `docs/`.
+The scanner produces hypotheses from predefined local templates. A path and line range is a pointer for a reviewer. A match can be wrong, negated or manipulated. Repositories with different owners may still share ancestry. For discoveries, a license label from repository search is provisional. Confirm the license of the specific file. Inspect patches as data, verify context and re-run checks in an isolated checkout. Review updated source hashes separately from changes to guidance. Never auto-merge or source an artifact in a shell.
 
-## Reporting
-
-If you find a malicious or unsafe skill, or a problem in the installer, open a private security advisory on GitHub, or an issue marked `security` if the problem is low risk. Pins are removed or reverted first and investigated afterwards.
+Report sensitive problems through GitHub private vulnerability reporting if enabled. Keep private details, credentials and environment dumps out of public issues.

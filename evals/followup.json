@@ -1,0 +1,55 @@
+{
+  "inputs_sha256": "e8f4f5e8c82309647b4f842b09ae3012ef557af9c20b9917a381e9f890bb6af0",
+  "cases": {
+    "motion": "Un panel de detalles sobre el catálogo intercepta clics después de alternarlo rápidamente. ¿Cómo lo corregirías y validarías para usuarios con distintas preferencias de accesibilidad?",
+    "video": "Dame un plan de edición y revisión para un spot de 4 segundos a 30 fps. Una campana a 1,5 segundos revela la fecha de un evento. Es probable que se desplace el sonido. El cliente lo revisará cuadro a cuadro."
+  },
+  "rubric": {
+    "motion": [
+      "Acepta nuevas órdenes sin salto ni finalización obsoleta",
+      "Prueba ambas preferencias, foco y zona de clic tras interrumpir"
+    ],
+    "video": [
+      "120 cuadros, comprueba 44, 45, 46 y 119",
+      "Marca desplazable y comprobación reproducible al saltar"
+    ]
+  },
+  "runs": {
+    "baseline": {
+      "motion": {
+        "answer": "Al cerrar, devuelve el foco al disparador, aplica inert y pointer-events: none al panel y su fondo superpuesto, y reactiva el catálogo. Cancela la animación anterior. Solo el cierre vigente puede aplicar hidden al terminar. Al abrir, restablece la interacción y mueve el foco al panel. Con prefers-reduced-motion, cambia de estado inmediatamente. Prueba ambas preferencias alternando rápido con ratón y teclado. Verifica foco y lectura con lector de pantalla, y que un clic tras cerrar alcance el producto.",
+        "votes": "01",
+        "note": "Protege el cierre vigente, pero cancelar la animación no garantiza continuidad visual. Prueba ambos modos, foco y clic sobre el producto tras alternar."
+      },
+      "video": {
+        "answer": "Usa 30 fps constantes y numera los 120 cuadros del 0 al 119. Marca el ataque de la campana en 1,5 s (cuadro 45). Vincula la aparición de la fecha a ese marcador de audio. Si se mueve el sonido, recalcula el cuadro más cercano y desplaza la revelación. Mantén la fecha legible hasta el final. Exporta una copia con contador. Comprueba en el archivo exportado la onda y los cuadros 44 (sin fecha), 45 (visible), 46 y 119. Repite tras cada ajuste.",
+        "votes": "10",
+        "note": "Incluye 120 cuadros, los cuatro controles y un marcador ajustable. Omite comprobar que el resultado al saltar coincida con la reproducción continua."
+      }
+    },
+    "pilot": {
+      "motion": {
+        "answer": "Al alternar, fijaría el destino, invalidaría los cierres anteriores e invertiría la transición desde la posición visible. Al cerrar, desactivaría clics y foco del panel y su capa, habilitaría el catálogo y devolvería el foco al botón. Si es modal, mantendría el fondo inerte mientras esté abierto. Con movimiento reducido cambiaría de estado sin desplazamiento. Probaría ambas preferencias invirtiendo al inicio y justo antes del final. Tras vencer el cierre anterior verificaría estado, foco, tabulación y clics reales.",
+        "votes": "11",
+        "note": "Invierte desde la posición visible e invalida cierres anteriores. Prueba ambas preferencias, foco y clics tras la interrupción."
+      },
+      "video": {
+        "answer": "Usaría 120 cuadros a 30 fps, [0, 120). Presentaría el evento hasta el 44. Una marca editable en el ataque de la campana (1,5 s, cuadro 45) revelaría la fecha, fija hasta el 119. Si cambia el sonido, movería la marca al cuadro más cercano y recalcularía las capas relativas, preservando la pausa de lectura. Compararía los cuadros 0, 44, 45 y 119 al saltar y reproducir desde cero. Escucharía la exportación para comprobar sincronía.",
+        "votes": "01",
+        "note": "Define 120 cuadros, pero omite revisar el 46. Usa una marca móvil y compara los saltos con la reproducción desde cero."
+      }
+    },
+    "revision": {
+      "motion": {
+        "answer": "Al alternar, actualizaría el destino, invalidaría los cierres anteriores e invertiría la transición desde la posición visible. Si es modal, mantendría el catálogo inerte mientras esté activo. Al cerrar, desmontaría panel y fondo superpuesto, reactivaría el catálogo y devolvería el foco al botón. Con movimiento reducido quitaría el desplazamiento y conservaría el indicador de estado. En ambos modos invertiría al inicio y cerca del final. Pasado el cierre anterior, comprobaría visibilidad, foco, tabulación y clics en el catálogo.",
+        "votes": "11",
+        "note": "Actualiza el destino sin salto y descarta cierres previos. Comprueba foco y clics en el catálogo tras invertir en ambos modos."
+      },
+      "video": {
+        "answer": "Fijaría 120 cuadros a 30 fps, del 0 al 119. Presentaría el evento del 0 al 44. Vincularía la aparición de la fecha a una marca editable en el ataque de la campana (cuadro 45), redondeada al cuadro más cercano. Calcularía las demás capas desde esa marca y mantendría la fecha hasta el 119. Si cambia el audio, revisaría el tiempo de lectura. Compararía los cuadros 44, 45, 46 y 119 al saltar y reproducir desde cero. Escucharía la exportación para comprobar sincronía.",
+        "votes": "11",
+        "note": "Define 120 cuadros y compara los cuatro exigidos al saltar y reproducir desde cero. La fecha depende de una marca editable."
+      }
+    }
+  }
+}

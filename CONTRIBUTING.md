@@ -1,16 +1,22 @@
 # Contributing
 
-Describe the task that improves and give a before-and-after example. Keep the [entry point](skills/skillset-desarrollo/SKILL.md) short and put detailed examples in its references. Update the Claude entry too.
-
-## Local checks
+Edit the two Codex entries in `skills/`. The Claude mirrors use a client-specific front matter flag and link to the same references. Keep each guide within two decision paragraphs. Describe what could go wrong and a check that would distinguish a good outcome.
 
 ```sh
-bash -n install.sh && bash -n uninstall.sh
-python3 tests/test_install.py
+python3 -m lab.build
+python3 -m lab.build --check
+python3 -m unittest discover -s tests -v
+python3 -m lab.demo
 ```
 
-The suite checks opt-in activation, the two entries, migration of old configuration, repeat installation and removal in a temporary home. When changing migration logic, include a case where unrelated settings must survive.
+## Review a weekly comparison
 
-## External material
+Trigger **Actions → source radar → Run workflow** on main, or run `python3 -m lab.radar --out out/review-01` with a fresh output directory. Local runs use GitHub's public API anonymously unless a GitHub token is already available via GITHUB_TOKEN. [Public rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) can interrupt repeated runs. Use the hosted job for regular reviews.
 
-Check redistribution rights and record the source and revision in [fuentes.md](skills/skillset-desarrollo/references/fuentes.md). Review the diff for unexpected instructions and network access. The legacy manifest and routing tests do not drive the current installer.
+1. Check the run commit, read `review.md`, then verify the downloaded artifact with `shasum -a 256 -c SHA256SUMS` in its directory. This detects corruption, not authenticity.
+2. For each [tracked source](lab/sources.json), compare its current document and license with the locked SHA-256 digests. An unrelated commit leaves the pin alone. Changed licenses, missing anchors, inactive repositories, unavailable files and large size shifts trigger review alerts. An eligible text change produces a metadata-only `sources.patch`. Inspect the new revision independently before accepting it.
+3. Four searches take up to eight recent results each, omitting forks, archived projects and repositories below ten stars. The star threshold bounds noise, not quality. Sample at most two further repositories per query with a supported root license and one small SKILL.md per tree. Candidates are ranked by distinct cue pairs. See [queries and limits](lab/github.py).
+4. [Local templates](lab/synthesis.py) pair cues within 150 characters, ignore front matter, collapse byte duplicates and require two distinct owners. The job assembles a proposed sentence, a test and links to the matching passages. It can repeat the same lead next week. This bounded approach cannot invent a new rule outside its vocabulary. Review for negation, shared lineage, license scope and fit. Compare overlapping proposals separately.
+5. Start from the run commit. Check a single patch with `git apply --check path/to/proposal.patch`. Test the proposed change in isolation. Preserve the pilot text under `evals/pilot/` before changing an original reference. Rerun matched cases and archive new results with the input hash from `lab.build.material()`. If the entry itself changes, version the pilot entry too. Update the evidence checks for the actual observations and regenerate docs. Never refresh the hash alone to silence a failed check.
+
+Add sources with a stable file path, exact version, document and license hashes, a distinguishing anchor, contribution and exclusion. Retain third-party attribution. Do not redistribute third-party content without checking its terms. See [research](docs/research.md), [evaluation](docs/evaluation.md) and [security](SECURITY.md).

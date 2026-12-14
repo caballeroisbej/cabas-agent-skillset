@@ -1,0 +1,6 @@
+interface:
+  display_name: "Caba · Diseño"
+  short_description: "Producto, interfaz y movimiento a pedido"
+  default_prompt: "Usa $caba-diseno para diseñar esta experiencia."
+policy:
+  allow_implicit_invocation: false

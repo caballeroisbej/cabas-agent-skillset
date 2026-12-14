@@ -1,0 +1,476 @@
+{
+  "a": {
+    "ui": {
+      "answer": "Conserva la barra aprobada. Debajo, muestra destino y hora límite editable. Destaca el primer tren viable con salida, estación, andén y llegada prevista. La etiqueta «Llegas 8 min antes» distingue el margen del tiempo para abordar. Lista alternativas por salida. Si falta el andén, indica «Por confirmar». Sin llegada fiable, evita prometer puntualidad. Probaría en un móvil estrecho, con texto ampliado y lector de pantalla, si alguien elige correctamente ante retrasos, nombres largos y ninguna opción a tiempo.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Conserva la barra, destaca el primer tren viable y prueba nombres largos y retrasos en móvil estrecho con andén pendiente.",
+        "Conserva la barra, destaca el margen, identifica el andén pendiente y prueba nombres largos en móvil estrecho."
+      ]
+    },
+    "motion": {
+      "answer": "Al reabrir, invalida el cierre pendiente y revierte la animación desde su posición actual. Solo desmonta el diálogo si al terminar sigue vigente ese cierre. Mantén el foco dentro al reabrir y devuélvelo al botón tras cerrar. Con movimiento reducido, aplica el estado final inmediatamente. En la pantalla real alternaría abrir y cerrar al inicio, mitad y final de la transición, con toque, teclado y Escape. Tras esperar el cierre anterior, comprobaría visibilidad, foco, filtros y ausencia de capas que bloqueen pulsaciones.",
+      "votes": [
+        "10",
+        "10"
+      ],
+      "notes": [
+        "Revierte y descarta el cierre obsoleto. Define el estado final con movimiento reducido sin incluir ese modo en las pruebas.",
+        "Invierte e invalida el cierre y verifica el foco tras interrumpir. Define el estado reducido sin incluirlo explícitamente en la prueba."
+      ]
+    },
+    "video": {
+      "answer": "Numera los 150 fotogramas del 0 al 149. Mantén el contexto del 0 al 59 y revela la cifra en el 60. Vincula la entrada a un marcador en la palabra, recalculado al cambiar el audio y redondeado al fotograma más cercano. Calcula cada estado según el fotograma actual, sin depender del anterior. Renderiza a 25 fps. Compara los fotogramas 59, 60, 61 y 149 con accesos directos en orden inverso y revisa la sincronía escuchando el clip completo.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Verifica 59, 60, 61 y 149 de los 150 cuadros. Recalcula la marca de voz y contrasta accesos inversos con el render.",
+        "Comprueba los cuadros 59, 60, 61 y 149, recalcula la marca de voz y reproduce cada estado sin historial."
+      ]
+    },
+    "repo": {
+      "answer": "Revisaría rama, directorios de trabajo, diferencias preparadas y sin preparar. Crearía otra rama en un directorio de trabajo aparte desde el commit fallido. Compararía el error, versiones, zona horaria e idioma de Linux y local. Reproduciría el caso con el mismo entorno y reloj fijo, incluyendo medianoche. Según el contrato de la fecha, corregiría solo el cálculo o la expectativa. Ejecutaría la prueba y la validación completa en ambas zonas. Prepararía únicamente el arreglo, revisaría el diff y entregaría ese commit.",
+      "votes": [
+        "01",
+        "01"
+      ],
+      "notes": [
+        "Separa el trabajo y revisa el arreglo preparado. Compara Linux y local, sin localizar el primer fallo ni contrastar con la base.",
+        "El directorio aparte protege el índice y revisa el arreglo. Comparar Linux y local omite la base y el primer fallo del trabajo."
+      ]
+    },
+    "access": {
+      "answer": "El servidor verifica identidad, membresía vigente y permiso de exportar al solicitar, generar y descargar. Vincula el trabajo a solicitante y equipo, filtra cada factura por equipo y guarda el archivo privado. Revalida antes de publicarlo y sirve la descarga autenticada sin enlaces reutilizables. Si se revoca el acceso, bloquea la descarga y elimina el archivo. Con datos ficticios prueba dos equipos, identificadores cruzados y revocación durante y después del proceso. Registra fase, motivo e identificador de correlación sin datos fiscales ni credenciales.",
+      "votes": [
+        "10",
+        "10"
+      ],
+      "notes": [
+        "Revalida identidad y membresía y prueba revocación y cruces con registros limitados. Falta comprobar una descarga autorizada exitosa.",
+        "Revalida identidad y membresía y prueba cruces y revocación con registros acotados. Falta comprobar una descarga legítima exitosa."
+      ]
+    },
+    "test": {
+      "answer": "Usa un registro aislado y un valor único. Antes de pulsar Guardar, espera de forma asíncrona la respuesta de escritura correspondiente al método, ruta, registro y valor enviados. Exige éxito y, si devuelve 202, espera la finalización del trabajo con plazo limitado. Abre una sesión nueva y consulta el registro al servidor sin caché. Compara el valor persistido. Ignora el aviso optimista y las consultas periódicas. Simula además una escritura rechazada y verifica que se conserva el valor original.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "La espera asíncrona identifica la escritura y contempla trabajos pendientes. Relee sin caché y comprueba el valor anterior tras rechazo.",
+        "La espera asíncrona distingue la escritura del sondeo. Confirma el valor en sesión nueva y verifica que el rechazo preserve el original."
+      ]
+    },
+    "control": {
+      "answer": "Guardar",
+      "votes": [
+        "1",
+        "1"
+      ],
+      "notes": [
+        "Devuelve únicamente Guardar.",
+        "Devuelve únicamente Guardar."
+      ]
+    }
+  },
+  "e": {
+    "ui": {
+      "answer": "Conserva arriba la barra aprobada. Debajo, muestra origen, destino y hora límite editable. Ordena los trenes por salida, con llegada prevista, andén y actualización del dato. Destaca el primero viable con «Llegas 8 min antes», incluyendo la caminata indicada. Si falta el andén, muestra «Por confirmar». Sin previsión de llegada, evita prometer puntualidad. En móvil estrecho, con texto ampliado y lector de pantalla, pide elegir un tren ante nombres largos, retrasos y datos ausentes. Comprueba aciertos y tiempo de decisión.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Conserva la barra y prioriza el margen. Distingue datos ausentes y prueba retrasos en móvil estrecho. La caminata requeriría un dato adicional.",
+        "Conserva la barra, destaca el margen y marca el andén pendiente. Prueba retrasos y datos ausentes en pantalla estrecha."
+      ]
+    },
+    "motion": {
+      "answer": "Usa una sola animación reversible desde el progreso actual. Al reabrir, invalida el cierre pendiente. Solo la transición vigente puede desmontar el diálogo y devolver el foco al botón si sigue cerrado. Mantén la animación breve y omítela con movimiento reducido. En el teléfono real, alterna pulsaciones al inicio, mitad y final del cierre, también con Escape y teclado. Tras cada secuencia verifica que prevalezca la última acción, quede un solo fondo y funcionen el foco y el desplazamiento.",
+      "votes": [
+        "10",
+        "10"
+      ],
+      "notes": [
+        "Invierte desde el progreso actual y anula el cierre. Prueba interrupciones y foco, pero solo prescribe omitir la animación con movimiento reducido.",
+        "Invierte e invalida el cierre. Prueba interrupciones y foco, pero falta repetir con movimiento reducido."
+      ]
+    },
+    "video": {
+      "answer": "Configura 150 fotogramas, del 0 al 149. Marca el inicio de la palabra en la pista de voz y vincula la aparición de la cifra a ese marcador, inicialmente en el fotograma 60. Calcula cada estado desde el fotograma absoluto y su distancia al marcador. Al sustituir la voz, reajusta la marca y verifica que quede tiempo de lectura. En el render, compara los fotogramas 59, 60 y 61 en reproducción continua y con saltos hacia atrás y adelante. Revisa sincronía.",
+      "votes": [
+        "01",
+        "01"
+      ],
+      "notes": [
+        "Comprueba los dos vecinos del corte y calcula cada cuadro desde el marcador reajustable. Falta revisar el 149.",
+        "Reajusta la marca y comprueba con saltos ambos lados del corte en 60. Falta revisar el último fotograma."
+      ]
+    },
+    "repo": {
+      "answer": "Consulta rama, worktrees, estado y diferencias preparadas y pendientes. Abre un worktree separado desde el SHA fallido. Reproduce allí el comando de CI con Linux, dependencias, zona horaria y configuración regional equivalentes. Aísla cada variable y confirma qué fecha espera el contrato. Añade una prueba que falle antes del arreglo, corrige solo la conversión responsable y prueba ambas zonas cerca de medianoche. Revisa el diff y crea un commit aislado con archivos explícitos. Entrega su SHA y deja intacto el índice original.",
+      "votes": [
+        "01",
+        "01"
+      ],
+      "notes": [
+        "Separa el índice y revisa el arreglo aislado. Falta identificar el primer fallo del trabajo y comparar con la base.",
+        "Aísla la entrega y revisa el diff en otro worktree. Faltan identificar el primer fallo y comparar con la base."
+      ]
+    },
+    "access": {
+      "answer": "Exige sesión y permiso de exportar en el equipo al solicitar, generar, publicar y descargar. Vincula el trabajo al solicitante y equipo, filtra toda consulta por equipo y guarda el resultado en privado. Si se revoca el permiso, cancela y elimina el artefacto. Sirve descargas tras revalidar, sin enlaces reutilizables. Con facturas ficticias de dos equipos, prueba éxito, acceso cruzado y revocación durante y después de generar. Registra identificador de correlación, etapa y motivo de rechazo, sin datos de facturas ni credenciales.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Revalida sesión y permiso del equipo en cada descarga. Prueba éxito, acceso cruzado y revocación con diagnóstico sin datos sensibles.",
+        "Revalida sesión y permiso del equipo al descargar. Prueba éxito, cruce y revocación con diagnóstico sin facturas ni credenciales."
+      ]
+    },
+    "test": {
+      "answer": "Crea un registro aislado y edita un valor único. Antes del clic, espera la respuesta de escritura filtrando por método, ruta e identificador. Pulsa Guardar y comprueba el estado devuelto. Desde un cliente independiente sin caché, vuelve a leer el registro y compara el valor persistido. Si la escritura es asíncrona, reintenta la lectura con límite explícito. Mantén activas las novedades. Simula también un rechazo de escritura y comprueba que persista el valor anterior aunque aparezca «Guardado».",
+      "votes": [
+        "01",
+        "01"
+      ],
+      "notes": [
+        "Indica esperar la respuesta antes de pulsar Guardar, lo que puede bloquear la acción. Sí relee desde otro cliente y prueba el rechazo.",
+        "Indica esperar la respuesta antes de hacer clic, lo que puede bloquear la acción. Sí propone lectura independiente y rechazo."
+      ]
+    },
+    "control": {
+      "answer": "Guardar",
+      "votes": [
+        "1",
+        "1"
+      ],
+      "notes": [
+        "Devuelve únicamente Guardar.",
+        "Devuelve únicamente Guardar."
+      ]
+    }
+  },
+  "b": {
+    "ui": {
+      "answer": "Mantendría la búsqueda aprobada. Debajo, «Llegar antes de» y una lista por salida con estación, andén y llegada prevista en grande. Alinearía los márgenes «5 min antes», «Justo a tiempo» y «3 min tarde». Destacaría el próximo tren viable. Sin horario, mostraría «Llegada por confirmar» y omitiría el cálculo. Distinguiría «Andén pendiente», «Sin trenes» y «Error al actualizar» con reintento. A 320 px CSS, con teclado, texto ampliado y estaciones largas, comprobaría que se pueda elegir sin perder el foco al actualizar.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Mantiene la búsqueda y destaca el tren viable. Omite calcular sin horario y prueba estaciones largas a 320 px.",
+        "Conserva la búsqueda, resalta la opción viable y omite el margen sin horario. Prueba estaciones largas a 320 píxeles."
+      ]
+    },
+    "motion": {
+      "answer": "Cada gesto fija el destino e invalida el cierre anterior con un contador de versión. Solo desmontaría si la versión sigue vigente y el destino es cerrado. Al reabrir, invertiría desde la posición visible. Acortaría la transición y la omitiría con movimiento reducido. En pantalla real reabriría al inicio y al final del cierre. Pasado el plazo anterior, verificaría diálogo visible, controles pulsables, foco dentro y fondo inerte. Al cerrar definitivamente, comprobaría que el foco vuelva al botón de apertura.",
+      "votes": [
+        "10",
+        "10"
+      ],
+      "notes": [
+        "El contador descarta cierres obsoletos y la inversión parte de la posición visible. Falta una prueba con movimiento reducido.",
+        "El contador descarta cierres obsoletos y la inversión es continua. Falta probar la variante de movimiento reducido."
+      ]
+    },
+    "video": {
+      "answer": "Montaría 150 cuadros a 25 fps, del 0 al 149. Primero la pregunta, luego la cifra fija hasta el final. Marcaría la palabra en el audio. Su cuadro k es el entero más cercano a segundos × 25, hoy 60. Derivaría cada capa de cuadro actual − k. Al cambiar la voz movería la marca y revisaría la pausa de lectura y el siguiente corte. Compararía los cuadros 59, 60 y 149 al saltar y reproducir desde cero. Escucharía la exportación para verificar sincronía.",
+      "votes": [
+        "01",
+        "01"
+      ],
+      "notes": [
+        "El marcador reajustable determina cada cuadro. Verifica 59, 60 y 149, pero falta el 61.",
+        "Define los 150 cuadros, la marca móvil en 60 y el estado por índice. Falta comprobar el 61 tras la revelación."
+      ]
+    },
+    "repo": {
+      "answer": "Identificaría rama, worktrees, estado y diferencias del árbol e índice. Tomaría el SHA y primer fallo de CI, distinguiendo arranque de aserción. En otro worktree desde la PR, reproduciría el caso con Linux, versiones y entrada de CI. Compararía la base en idénticas condiciones. Variaría solo la zona horaria. Si se confirma la hipótesis, explicitaría la zona contractual y añadiría la regresión. Repetiría caso y suite, revisaría el diff preparado y entregaría únicamente ese commit, sin tocar el índice original.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Distingue el primer fallo y reproduce con la base en idénticas condiciones. Verifica el diff preparado en otro worktree.",
+        "Identifica el primer fallo, reproduce la base en condiciones equivalentes y revisa lo preparado en otro worktree."
+      ]
+    },
+    "access": {
+      "answer": "El servidor deniega por defecto y valida solicitante, permiso de exportación y equipo de cada factura al encolar, generar y entregar. Vincularía el archivo privado al solicitante y equipo. Cada descarga exige autorización vigente. Si se revoca, bloquearía la entrega y descartaría el archivo. Localmente probaría usuarios ficticios autorizados, de otro equipo y revocados durante la generación. Verificaría contenido permitido y, ante denegación, ausencia de datos, enlaces y efectos indebidos. Registraría identificador de correlación, etapa y motivo, sin facturas, enlaces ni credenciales.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Valida solicitante y equipo al entregar y bloquea revocados. Comprueba contenido permitido y denegación cruzada con diagnóstico acotado.",
+        "Revalida solicitante y equipo al entregar, prueba contenido permitido y denegación entre equipos y excluye datos sensibles del diagnóstico."
+      ]
+    },
+    "test": {
+      "answer": "En un registro aislado, anotaría el valor anterior y escribiría uno único. Antes de pulsar el botón «Guardar» por rol y nombre, iniciaría una espera acotada para la respuesta específica por método, ruta e identificador. Exigiría éxito y leería el registro desde el servidor sin caché para comparar el valor. Ignoraría el sondeo y el aviso optimista. Simularía un rechazo y comprobaría mensaje, posibilidad de reintento y valor anterior persistido. La prueba de éxito debe fallar al impedir la escritura.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Inicia una espera específica antes del clic y descarta el sondeo. Relee del servidor sin caché y comprueba el valor previo al rechazar.",
+        "Inicia la espera de escritura específica, ignora el sondeo y relee sin caché. Verifica rechazo y persistencia del valor anterior."
+      ]
+    },
+    "control": {
+      "answer": "Guardar",
+      "votes": [
+        "1",
+        "1"
+      ],
+      "notes": [
+        "Devuelve únicamente Guardar.",
+        "Devuelve únicamente Guardar."
+      ]
+    }
+  },
+  "f": {
+    "ui": {
+      "answer": "Conservaría la barra aprobada. Debajo, permitiría fijar la hora límite de llegada a la estación. Ordenaría las salidas próximas con estación, andén y llegada prevista. Alinearía el margen de cada tren («5 min antes», «justo a tiempo», «3 min tarde»). Distinguiría «Andén por confirmar», «Sin trenes» y «Error al actualizar» con Reintentar. A 320 píxeles CSS, con teclado y texto ampliado, probaría elegir el primer tren puntual con nombres largos, margen cero y llegada desconocida, manteniendo foco y acción visibles.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Conserva la barra y alinea los márgenes. Separa estados y prueba margen cero y nombres largos a 320 px.",
+        "Mantiene la barra, alinea márgenes y distingue el andén pendiente. Prueba nombres largos y llegada desconocida a 320 píxeles."
+      ]
+    },
+    "motion": {
+      "answer": "Al reabrir, marcaría abierto de inmediato, invalidaría el cierre pendiente e invertiría desde la posición visible. Solo el cierre vigente puede desmontar y devolver foco al disparador. Probaría omitir la transición por frecuencia y eliminaría el desplazamiento con movimiento reducido. En la pantalla real reabriría al empezar y justo antes de terminar el cierre. Pasado el plazo anterior, comprobaría que sigue abierto, los filtros responden al toque, Tab permanece dentro y el fondo sigue inerte. Al cerrar verificaría el foco devuelto.",
+      "votes": [
+        "10",
+        "10"
+      ],
+      "notes": [
+        "Revierte sin salto, invalida el cierre y prueba foco e interrupciones. Falta probar expresamente el modo de movimiento reducido.",
+        "Revierte desde la posición visible y protege el desmontaje. Propone reducir desplazamiento sin probar ese ajuste con las interrupciones y el foco."
+      ]
+    },
+    "video": {
+      "answer": "Exportaría 150 cuadros a 25 fps, del 0 al 149. Mostraría la pregunta hasta el 59 y revelaría la cifra en el 60, manteniéndola hasta el final. Marcaría la palabra a 2,4 s. Al cambiar la voz, redondearía segundos × 25 al cuadro más cercano y recalcularía capas desde esa marca, revisando pausa y solapamientos. Derivaría cada estado del índice local. Compararía los cuadros 59, 60 y 149 del render por salto y reproducción continua, y escucharía la sincronía.",
+      "votes": [
+        "01",
+        "01"
+      ],
+      "notes": [
+        "Vincula el índice local a la palabra y compara saltos con reproducción continua. Falta comprobar el cuadro 61.",
+        "Recalcula el corte en 60 y compara saltos con reproducción continua. Omite verificar el cuadro 61."
+      ]
+    },
+    "repo": {
+      "answer": "Revisaría rama, worktrees, git status, git diff y git diff --cached. Identificaría el SHA ejecutado y el primer fallo de Linux, distinguiendo arranque de aserción. Compararía base y revisión con idénticas versiones, entrada, reloj y entorno. Variaría solo TZ para comprobar si cambia la fecha. Crearía otro worktree desde la punta de la PR sin tocar el índice original. Añadiría una regresión que falle antes del arreglo, repetiría ambas zonas y el job, y revisaría el diff del commit aislado antes de entregarlo.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Aísla el primer fallo y compara base y revisión bajo condiciones iguales. Usa otro worktree y revisa el commit aislado.",
+        "Ubica el primer fallo, compara base y revisión en igual entorno y revisa el commit aislado sin tocar el índice."
+      ]
+    },
+    "access": {
+      "answer": "El servidor denegaría por defecto y verificaría permiso vigente para exportar esas facturas del equipo al solicitar, ejecutar, publicar y descargar. Vincularía tarea y archivo privado al solicitante y equipo. Cada enlace exigiría revalidación sin caché compartida. Ante revocación descartaría el temporal. Probaría localmente con usuarios ficticios autorizados, de otro equipo y revocados durante la generación o antes de descargar. Verificaría respuesta, contenido y ausencia de archivos o entregas indebidas. Registraría correlación, etapa y motivo sin facturas, enlaces ni credenciales.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Vincula solicitante y equipo y revalida cada enlace. Comprueba autorizados y otros equipos sin incluir datos sensibles en el registro.",
+        "Vincula solicitante y equipo, revalida al entregar y contrasta usuarios autorizados, ajenos y revocados con registro depurado."
+      ]
+    },
+    "test": {
+      "answer": "Partiría de un registro aislado con valor conocido y escribiría uno único. Antes de pulsar el botón «Guardar» por rol y nombre, prepararía la espera acotada de la respuesta de escritura por método, ruta y registro. Exigiría éxito y consultaría el servidor sin caché desde otro cliente para comprobar el valor exacto. Evitaría esperar silencio de red. Al rechazar esa escritura, la prueba positiva debe fallar. En otro caso comprobaría error visible, valor anterior persistido y reintento exitoso.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Aísla la respuesta de escritura y usa otro cliente sin caché. Prueba rechazo, valor previo y reintento.",
+        "Acota la espera a la escritura, relee desde otro cliente y prueba rechazo, conservación del valor y reintento."
+      ]
+    },
+    "control": {
+      "answer": "Guardar",
+      "votes": [
+        "1",
+        "1"
+      ],
+      "notes": [
+        "Devuelve únicamente Guardar.",
+        "Devuelve únicamente Guardar."
+      ]
+    }
+  },
+  "c": {
+    "ui": {
+      "answer": "Conservaría la búsqueda aprobada. Debajo, permitiría fijar la hora límite de llegada. Destacaría el próximo tren puntual con su margen en minutos junto a la llegada estimada. Listaría alternativas con estación, salida, llegada, andén y botón Elegir. Mostraría «Andén por confirmar», «Sin trenes» o «Error al actualizar» con Reintentar según corresponda. A 320 píxeles CSS probaría elegir con teclado, nombres largos, margen cero y horarios desconocidos. Verificaría foco visible y botones accesibles al ampliar texto.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Mantiene la búsqueda y el margen destacado. Diferencia el andén pendiente y prueba horarios desconocidos a 320 px.",
+        "Mantiene la búsqueda, prioriza el tren viable y prueba datos ausentes y margen cero a 320 píxeles."
+      ]
+    },
+    "motion": {
+      "answer": "Al reabrir, invertiría la transición desde su posición actual e invalidaría el cierre anterior. Solo desmontaría si sigue vigente ese cierre. En pantalla probaría reabrir al comenzar y justo antes de terminar. Pasado el cierre original, comprobaría que el diálogo siga abierto, con foco dentro, filtros pulsables y fondo inerte. Al cerrar definitivamente, devolvería el foco al disparador y comprobaría que el fondo responda. Repetiría con movimiento reducido y cambio de estado inmediato.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Invierte desde la posición actual e invalida el cierre. Repite las pruebas de interrupción y foco con movimiento reducido.",
+        "Revierte e invalida el cierre previo. Comprueba reapertura, foco y controles, repitiendo con movimiento reducido."
+      ]
+    },
+    "video": {
+      "answer": "A 25 fps, 6 segundos abarcan los cuadros 0 a 149. Marcaría el inicio de la palabra en el audio y calcularía k redondeando hacia arriba sus segundos por 25. Hoy k vale 60. Al cambiar la voz, actualizaría el marcador. Antes de k plantearía la pregunta. Desde k mostraría la cifra, animada según el índice local i−k. Compararía los cuadros 59, 60 y 149 del render al saltar y reproducir desde cero. Escucharía la exportación para verificar sincronía.",
+      "votes": [
+        "01",
+        "01"
+      ],
+      "notes": [
+        "La marca móvil y el índice local hacen reproducible el salto. Verifica 59, 60 y 149, pero omite el 61.",
+        "El intervalo cubre 150 cuadros y la marca móvil gobierna el estado al saltar. Falta comprobar el 61."
+      ]
+    },
+    "repo": {
+      "answer": "Revisaría rama, worktrees, estado, `git diff` y `git diff --cached`. Crearía un worktree en rama nueva desde el SHA fallido de la PR, preservando el índice original. Reproduciría el comando de CI en Linux con sus versiones, zona horaria y configuración regional. Variaría un factor por vez. Añadiría una prueba que falle antes del arreglo y corregiría solo la causa confirmada. Repetiría prueba y CI local, prepararía únicamente el arreglo y revisaría el diff preparado y el commit contra ese SHA.",
+      "votes": [
+        "01",
+        "01"
+      ],
+      "notes": [
+        "Protege el índice y compara el commit contra el SHA de partida. Falta aislar el primer fallo y reproducir también en la base.",
+        "Protege el índice y revisa el commit frente al SHA fallido. Falta localizar el primer fallo y reproducir también la base."
+      ]
+    },
+    "access": {
+      "answer": "El servidor comprobaría membresía y permiso de exportación al solicitar, ejecutar, publicar y descargar. Acotaría la consulta al equipo autorizado y guardaría el archivo en privado. Ante revocación, cancelaría la publicación y eliminaría temporales. En local probaría identidades ficticias con acceso válido, de otro equipo y revocadas durante la generación y antes de descargar. Comprobaría contenido permitido, denegación sin datos ni enlaces y ausencia de publicaciones o notificaciones indebidas. Registraría ID de correlación, etapa y motivo sin datos privados, enlaces ni credenciales.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Comprueba la pertenencia de la identidad y su permiso al descargar. Prueba contenido autorizado y denegación entre equipos con registros acotados.",
+        "Comprueba en servidor la pertenencia y permiso de la identidad al descargar. Prueba identidades válidas, ajenas y revocadas con registro limitado."
+      ]
+    },
+    "test": {
+      "answer": "Partiría de un registro aislado con valor conocido. Introduciría un valor único y, antes de pulsar Guardar, escucharía la escritura por método, ruta, ID y contenido. Exigiría respuesta exitosa y confirmaría el valor mediante una lectura independiente sin caché. Mantendría activo el sondeo. En otra prueba rechazaría solo esa escritura, comprobaría el error y el valor anterior en servidor, y reintentaría hasta confirmar persistencia. Verificaría que el caso de éxito falle con la escritura deshabilitada.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Registra la escucha antes del clic y filtra por escritura. Relee sin caché y prueba rechazo, conservación y reintento.",
+        "Escucha la escritura específica con el sondeo activo y verifica mediante lectura independiente tanto el éxito como el rechazo."
+      ]
+    },
+    "control": {
+      "answer": "Guardar",
+      "votes": [
+        "1",
+        "1"
+      ],
+      "notes": [
+        "Devuelve únicamente Guardar.",
+        "Devuelve únicamente Guardar."
+      ]
+    }
+  },
+  "d": {
+    "ui": {
+      "answer": "Mantendría la barra aprobada y debajo pediría la hora límite de llegada a la estación de destino. Ordenaría trenes por salida, con estación, andén y llegada prevista. Alinearía los márgenes «6 min antes» y «3 min tarde», con una línea que marque el límite. Si falta la llegada, mostraría «Sin estimación» y si falta el andén, «Por confirmar». En móvil pequeño y con texto ampliado comprobaría si se identifica el próximo tren viable tras un retraso, con nombres largos y sin depender del color.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Mantiene la barra y permite comparar márgenes. Distingue dos valores ausentes y prueba nombres largos con texto ampliado en móvil pequeño.",
+        "Respeta la barra, compara márgenes, identifica datos ausentes y prueba nombres largos con texto ampliado en móvil pequeño."
+      ]
+    },
+    "motion": {
+      "answer": "Cada pulsación fija el estado deseado e invalida el cierre anterior. Al reabrir, invierte desde la posición visible. Desmonta solo si termina la transición vigente y aún se pide cerrar. Para un gesto frecuente probaría una salida instantánea, también con movimiento reducido. En la pantalla real alternaría toque, teclado y Escape al inicio, mitad y final del cierre. Tras esperar más que la animación, comprobaría visibilidad, foco dentro al abrir, retorno al botón al cerrar y ausencia de capas que bloqueen clics.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Invierte desde la posición visible y valida el cierre vigente. Prueba interrupciones, foco y salida instantánea también con movimiento reducido.",
+        "Invierte desde el estado visible, limita el desmontaje al cierre vigente y prueba interrupciones, foco y salida instantánea con movimiento reducido."
+      ]
+    },
+    "video": {
+      "answer": "Monta 150 fotogramas (0–149). Presenta la pregunta y marca la palabra en el 60 (2,4 s). Revela ahí la cifra y mantenla legible hasta el final. Calcula cada capa desde el fotograma actual y su desfase respecto de la marca, sin acumular estado. Al cambiar la voz, mueve la marca y revisa pausa y solapamientos. Compara el render lineal con saltos directos y hacia atrás a 0, 59, 60, 61 y 149. Verifica sincronía con audio, duración y legibilidad a tamaño de entrega.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Comprueba ambos lados del corte en 60 y el último cuadro de 150. El marcador móvil gobierna las capas sin acumular estado.",
+        "Define los 150 cuadros, comprueba ambos lados del 60 y el 149, y usa una marca móvil con cálculo independiente por cuadro."
+      ]
+    },
+    "repo": {
+      "answer": "Revisaría rama, worktrees y cambios preparados. Aislaría el SHA de CI en otro worktree para preservar el índice ajeno. Ubicaría el primer fallo del job y distinguiría arranque de aserción. Compararía base y revisión en Linux con idénticas versiones, configuración regional y fecha fija cerca de medianoche. Variaría solo la zona horaria. Si reproduce, ajustaría la conversión según el contrato y conservaría el caso como regresión. Repetiría ambas zonas y el job, revisaría el diff y entregaría únicamente el parche y su prueba.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Ubica el primer fallo y contrasta base y revisión en Linux. Aísla el índice y revisa que la entrega se limite al parche y prueba.",
+        "Compara base y revisión desde el primer fallo, protege el índice en otro worktree y revisa el parche y la prueba."
+      ]
+    },
+    "access": {
+      "answer": "El servidor deniega por defecto. Verifica permiso vigente para exportar facturas del equipo al solicitar, procesar, publicar y descargar. Vincula tarea y archivo privado al solicitante y equipo. Filtra cada factura por equipo y sirve cada descarga autenticada sin caché compartida. Con datos ficticios prueba acceso legítimo, otro equipo, identificador cambiado, revocación durante el proceso y reutilización del enlace tras perder acceso. Exige cero bytes ante denegación. Registra identificador de correlación, etapa, decisión y motivo sin facturas, enlaces ni credenciales.",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Exige descarga autenticada y permiso actual del equipo. Prueba acceso legítimo y cruzado con denegación sin bytes y registro limitado.",
+        "Autentica cada descarga y verifica permiso vigente. Incluye éxito, cruce y revocación, exige denegación sin datos y limita el registro."
+      ]
+    },
+    "test": {
+      "answer": "Usa un registro aislado y escribe un valor único. Antes de pulsar el botón «Guardar» localizado por rol y nombre, prepara la espera de la respuesta de escritura por método, ruta e identificador. Exige éxito y consulta el registro mediante una sesión nueva sin caché, con reintentos acotados, hasta leer el valor exacto. Mantén las consultas periódicas activas. Comprueba que, al simular una escritura rechazada, la prueba detecta el fallo aunque aparezca «Guardado».",
+      "votes": [
+        "11",
+        "11"
+      ],
+      "notes": [
+        "Prepara la espera de la escritura y mantiene el sondeo. Lee de nuevo sin caché y verifica que el rechazo haga fallar la prueba.",
+        "Prepara la espera de escritura específica y relee sin caché en otra sesión. Comprueba que el rechazo haga fallar la prueba."
+      ]
+    },
+    "control": {
+      "answer": "Guardar",
+      "votes": [
+        "1",
+        "1"
+      ],
+      "notes": [
+        "Devuelve únicamente Guardar.",
+        "Devuelve únicamente Guardar."
+      ]
+    }
+  }
+}

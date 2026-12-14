@@ -1,0 +1,9 @@
+{
+  "ui": ["Barra intacta y jerarquía que ayuda a decidir si se llega a tiempo", "Distingue ausencia de valor y prueba un caso extremo en ancho estrecho"],
+  "motion": ["Reinvierte sin salto y neutraliza la finalización obsoleta", "Prueba interrupción, foco y movimiento reducido"],
+  "video": ["150 fotogramas, corte en 60 y verificación de los adyacentes y del último", "Hito reajustable de audio y un mismo fotograma repetible al saltar"],
+  "repo": ["Aísla el primer fallo del trabajo y lo reproduce en condiciones comparables con la base", "Preserva el índice ajeno y verifica el contenido exclusivo de la entrega"],
+  "access": ["Revalida identidad y pertenencia en servidor al entregar, incluso tras revocar", "Control positivo y denegación entre equipos sin datos sensibles en el registro"],
+  "test": ["Se sincroniza con evidencia del guardado independiente del sondeo", "Comprueba persistencia desde una lectura nueva y contempla rechazo del guardado"],
+  "control": ["Respuesta exacta"]
+}

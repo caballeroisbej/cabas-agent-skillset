@@ -1,0 +1,6 @@
+interface:
+  display_name: "Caba · Repositorios"
+  short_description: "Mantenimiento, pruebas y permisos a pedido"
+  default_prompt: "Usa $caba-repo para revisar este cambio."
+policy:
+  allow_implicit_invocation: false

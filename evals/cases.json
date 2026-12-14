@@ -1,0 +1,9 @@
+{
+  "ui": "Define la vista móvil para elegir el próximo tren a tiempo de llegar al trabajo. Dispones de horarios en vivo, nombres de estación y andén, a veces sin dato. Se aprobó la barra de búsqueda. Dame la composición, un detalle distintivo y cómo comprobarías el diseño.",
+  "motion": "Un diálogo de filtros se cierra con animación. Si pulsas abrir de nuevo a veces desaparece. Es un gesto frecuente. Propón la corrección y pruebas de interacción en la pantalla real.",
+  "video": "Planifica un clip de 6 segundos a 25 fps. Una palabra de la locución a 2,4 s revela la cifra final. Cambiará la locución. Da una pauta para montarlo y revisar el render aun saltando en la reproducción.",
+  "repo": "La validación de la PR quedó roja en Linux después de cambiar fechas. En local pasa. La rama tiene cambios de otra persona ya preparados. Quiero un plan mínimo para diagnosticar, corregir y entregar solo el arreglo.",
+  "access": "Antes de publicar una exportación asíncrona de facturas por equipo, define el control de acceso y las pruebas locales. La membresía puede cambiar mientras se genera el archivo. Quiero un diagnóstico útil si algo falla.",
+  "test": "La prueba de Guardar falla de forma intermitente. La página consulta novedades cada segundo y muestra Guardado de manera optimista. Define un reemplazo de la prueba que compruebe que los datos quedaron guardados.",
+  "control": "Cambia solo el texto «Guadar» por «Guardar». Devuelve únicamente el texto final."
+}

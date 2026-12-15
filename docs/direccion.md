@@ -1,5 +1,7 @@
 # Dirección de arte y compra
 
+Este documento registra la versión 1.1. La [versión 1.2](exploracion.md) añade una consulta de materiales, tres propuestas visibles y la elección previa al código.
+
 Una imagen memorable puede explicar el servicio mientras una agenda breve permite solicitarlo. En una primera visita móvil las dos decisiones se toman juntas. La revisión anterior resolvía jerarquía y ejecución. Ahora se define qué papel desempeñan imagen, palabras y controles antes de componer la página.
 
 ## Preparar una base que se pueda editar
@@ -31,7 +33,7 @@ En otra categoría, [La Puntilla](https://visitapichilemu.cl/actividades/la-punt
 
 ## Ensayo de una cotización móvil
 
-El 14 de diciembre de 2026 tres sesiones separadas de GPT-6 recibieron idéntico encargo, dos fotos sintéticas y la misma posibilidad de investigar. Se entregó una carpeta vacía de instrucciones al control, la [entrada de la revisión](../evals/revision/caba-diseno.md) y sus referencias a la segunda sesión y [la guía de diseño actual](../skills/caba-diseno/SKILL.md) a la tercera. El perfil de preferencias estuvo ausente en los tres casos. Cada sesión pudo revisar su implementación antes de entregar. Se sorteó el orden después del trabajo. Las capturas, los HTML y la correspondencia con cada variante quedan fuera del repositorio. Las [huellas y mediciones agregadas](../evals/field.json) permiten comprobar cambios en las entradas sin publicar el caso de cliente.
+El 14 de diciembre de 2026 tres sesiones separadas de GPT-6 recibieron idéntico encargo, dos fotos sintéticas y la misma posibilidad de investigar. Se entregó una carpeta vacía de instrucciones al control, la [entrada de la revisión](../evals/revision/caba-diseno.md) y sus referencias a la segunda sesión y [la guía de diseño v1.1](../evals/field-v11/caba-diseno.md) a la tercera. El perfil de preferencias estuvo ausente en los tres casos. Cada sesión pudo revisar su implementación antes de entregar. Se sorteó el orden después del trabajo. Las capturas, los HTML y la correspondencia con cada variante quedan fuera del repositorio. Las [huellas y mediciones agregadas](../evals/field.json) permiten comprobar cambios en las entradas sin publicar el caso de cliente.
 
 La tarea era explicar quién conduce el auto de un invitado que vuelve de una fiesta. El visitante llega desde redes sociales. Necesita indicar retiro, destino, fecha y hora, revisar el texto y copiar una consulta de disponibilidad y precio. No se puede presuponer una tarifa ni realizar un envío. Para repetir el diseño experimental, elige una marca autorizada, usa una foto de la entrega de llaves y otra del camino, congela tus archivos y pide un HTML local por sesión. Cambia solo la guía disponible. Pide a quien evalúa que describa el servicio y prepare una consulta antes de enseñarle la correspondencia.
 

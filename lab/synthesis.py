@@ -9,6 +9,12 @@ from .build import OWNERS, reference
 # Two cues within a short passage provide a lead for a falsifiable experiment.
 # A lead is not an endorsement. Even a negation could match.
 IDEAS = {
+    'alternatives': ('arte', r'\b(?:concepts|alternatives|directions)\b', r'layout|composition|hierarchy',
+                     'Compara las siluetas al tamaño de una miniatura.',
+                     'Oculta colores y rótulos. ¿Qué alternativa cambia dónde se empieza?'),
+    'form-recovery': ('compra', r'\b(?:form|checkout|fields?)\b', r'validation|recovery|errors?|preserve',
+                      'Comprueba que el foco llega al primer dato que se debe corregir.',
+                      'Envía dos campos vacíos con teclado y corrige solo el primero.'),
     'cost': ('compra', r'\b(?:price|pricing|fees?)\b', r'cost|total|checkout|shipping',
              'Tras cambiar una opción, contrasta el total anterior con el nuevo.',
              'Modifica una cantidad y vuelve al resumen sin perder las demás selecciones.'),

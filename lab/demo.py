@@ -1,5 +1,5 @@
 """A small, offline demonstration. Does not touch installed skills."""
-from .build import LOCK, REFS, read, reference, transfer_report, trial_report
+from .build import LOCK, REFS, design_report, read, reference, transfer_report, trial_report
 from .radar import assess, sample
 from .synthesis import digest, synthesize
 
@@ -17,6 +17,7 @@ def main():
     print('  Con compra y controles', len((entry + direction + art + shopping).encode()))
     print('  Perfil opcional hasta 1400 bytes JSON, sin incluir el salto de línea')
     print('  Transferencia · sin guía / v1 / revisión', transfer_report().split('** | ')[1].splitlines()[0])
+    print('  Diseño · decisiones previstas v1.1 / v1.2', design_report().split('** | ')[1].splitlines()[0])
     field = read('evals/field.json')
     print('  Cotización · registro de recorridos web, sin medir ventas ni preferencia')
     for engine, run in field['browsers'].items():

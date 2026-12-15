@@ -28,7 +28,7 @@ def canonical(path):
 REVISION = ('ui', 'arte', 'motion', 'video', 'mapa', 'gusto', 'repo', 'cambio', 'access', 'test', 'evidencia')
 
 
-def reference(name, pilot=False, *, v1=False, revision=False):
+def reference(name, pilot=False, *, v1=False, revision=False, field=False):
     skill = OWNERS[name]
     if pilot or v1:
         if name not in LEGACY:
@@ -39,14 +39,21 @@ def reference(name, pilot=False, *, v1=False, revision=False):
         return canonical(old / (skill + '.md')), canonical(path)
     root = ROOT / 'skills' / skill
     entry = root / 'SKILL.md'
+    guide = root / 'references' / (name + '.md')
+    # Only the files that have diverged need a frozen copy. The digests cover the rest.
+    if (field or revision) and skill == 'caba-diseno':
+        snapshot = ROOT / 'evals/field-v11'
+        entry = snapshot / (skill + '.md')
+        if (snapshot / guide.name).is_file():
+            guide = snapshot / guide.name
     if revision and skill == 'caba-diseno':
         entry = ROOT / 'evals/revision/caba-diseno.md'
-    return canonical(entry), canonical(root / 'references' / (name + '.md'))
+    return canonical(entry), canonical(guide)
 
 
-def material(pilot=False, *, v1=False, revision=False):
+def material(pilot=False, *, v1=False, revision=False, field=False):
     names = LEGACY if pilot or v1 else REVISION if revision else REFS
-    return sha256(''.join(''.join(reference(r, pilot, v1=v1, revision=revision)) for r in names).encode()).hexdigest()
+    return sha256(''.join(''.join(reference(r, pilot, v1=v1, revision=revision, field=field)) for r in names).encode()).hexdigest()
 
 
 def ledger(rows):
@@ -137,6 +144,44 @@ def transfer_report():
     return '\n'.join(lines) + '\n'
 
 
+def design_report():
+    """Recompute paired decisions. Keep browser observations and planned behaviour separate."""
+    study = read('evals/design-results.json')
+    tasks = read('evals/design-flow.json')
+    checks = read('evals/design-rubric.json')
+    arms = ('v11', 'current')
+    if (study['inputs_sha256'] != material() or study['field_sha256'] != material(field=True)
+            or study['tasks_sha256'] != sha256((ROOT / 'evals/design-flow.json').read_bytes()).hexdigest()
+            or study['checks_sha256'] != sha256((ROOT / 'evals/design-rubric.json').read_bytes()).hexdigest()):
+        raise ValueError('Repeat the design flow study for changed instructions or cases.')
+    if (not tasks or set(tasks) != set(checks) or set(arms) != set(study['runs'])
+            or any(set(study['runs'][a]) != set(tasks) for a in arms)):
+        raise ValueError('Unmatched design tasks')
+    lines = ['# Decisiones antes del primer diseño', '',
+             'Las respuestas describen qué haría el agente. No miden el diseño entregado ni ventas. '
+             '[Método y límites](exploracion.md) · [Casos](../evals/design-flow.json) · '
+             '[Criterios](../evals/design-rubric.json) · [Respuestas y votos](../evals/design-results.json)', '',
+             'Cada dígito representa un criterio, en orden. Solo se acredita si ambos revisores lo confirman.', '',
+             '| Caso | v1.1 | v1.2 |', '|---|---:|---:|']
+    totals = [0, 0]
+    for key in tasks:
+        width = len(checks[key])
+        row = [key]
+        for i, arm in enumerate(arms):
+            item = study['runs'][arm][key]
+            judges = item['judges']
+            if (not width or not 1 <= len(item['answer'].split()) <= 65 or len(judges) != 2
+                    or not all(re.fullmatch('[01]' * width, j['votes']) and j['note'].strip() for j in judges)):
+                raise ValueError('Invalid design trial evidence for ' + key)
+            votes = ''.join('1' if x == y == '1' else '0' for x, y in zip(*(j['votes'] for j in judges)))
+            totals[i] += votes.count('1')
+            row.append(votes)
+        lines.append('| ' + ' | '.join(row) + ' |')
+    n = sum(map(len, checks.values()))
+    lines.append(f'| **Total sobre {n}** | {totals[0]} | {totals[1]} |')
+    return '\n'.join(lines) + '\n'
+
+
 def render():
     for name in ROUTES:
         content = canonical(ROOT / 'skills' / name / 'SKILL.md')
@@ -144,6 +189,7 @@ def render():
     yield 'docs/sources.md', ledger(read(LOCK))
     yield 'docs/results.md', trial_report()
     yield 'docs/transfer.md', transfer_report()
+    yield 'docs/design-flow.md', design_report()
 
 
 def main():

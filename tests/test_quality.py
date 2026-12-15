@@ -111,9 +111,9 @@ class Quality(unittest.TestCase):
             current = ROOT / 'skills' / skill
             self.assertEqual({p.stem for p in (current / 'references').glob('*.md')}, set(refs))
 
-    def test_field_study_matches_active_material(self):
+    def test_field_study_matches_archived_material(self):
         study = read('evals/field.json')
-        self.assertEqual(study['inputs_sha256'], material(),
+        self.assertEqual(study['inputs_sha256'], material(field=True),
                          'Repeat the relevant trials before changing the measured guide')
         self.assertEqual(study['revision_sha256'], material(revision=True))
         self.assertNotEqual(study['revision_sha256'], study['inputs_sha256'])
@@ -130,3 +130,37 @@ class Quality(unittest.TestCase):
             self.assertEqual(engine['axe_violations'], 0)
             self.assertEqual(engine['review_button_visible']['390x844'], 3)
         self.assertTrue(study['observations'])
+
+    def test_design_decisions_and_counterexamples(self):
+        from lab.build import design_report
+        cases, runs = read('evals/design-rubric.json'), read('evals/design-results.json')['runs']
+        self.assertIn('**Total sobre 15** | 10 | 14 |', design_report())
+        self.assertEqual(set(cases), {'empresa', 'carpeta', 'sin-fotos', 'bloqueado',
+                                      'aprobada', 'delegada', 'venta', 'literal'})
+        for key, checks in cases.items():
+            for index in range(len(checks)):
+                def passed(arm):
+                    return all(j['votes'][index] == '1' for j in runs[arm][key]['judges'])
+                self.assertFalse(passed('v11') and not passed('current'), (key, index))
+        entry, art = reference('arte')
+        self.assertIn('ImageGen', art)
+        self.assertIn('Drive', reference('direccion')[1])
+        self.assertLessEqual(len((entry + art + reference('direccion')[1]).encode()), 2800)
+        self.assertEqual(reference('arte', revision=True)[1], reference('arte', field=True)[1])
+        self.assertNotEqual(reference('arte', field=True)[1], art)
+
+    def test_design_trials_reject_unmatched_evidence(self):
+        from unittest.mock import patch
+        from lab.build import design_report
+        with patch('lab.build.material', return_value='stale'), self.assertRaises(ValueError):
+            design_report()
+        for change in ('missing', 'invalid'):
+            study = read('evals/design-results.json')
+            runs = study['runs']['current']
+            if change == 'missing':
+                del runs['empresa']
+            else:
+                runs['literal']['judges'][0]['votes'] = '1?'
+            with patch('lab.build.read', side_effect=lambda name: study if name.endswith('design-results.json')
+                       else read(name)), self.assertRaises(ValueError):
+                design_report()

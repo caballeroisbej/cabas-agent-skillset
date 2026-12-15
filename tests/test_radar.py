@@ -180,3 +180,14 @@ class Radar(unittest.TestCase):
         self.assertEqual(a['passages'], doc('a', b'Heading\r\n' + OLD)['passages'])
         self.assertNotEqual(a['passages'], b['passages'])
         self.assertEqual(synthesize([a, b])[0]['owners'], 2)
+
+    def test_new_design_queries_and_cues(self):
+        queries = ' '.join(q for q, _ in gh.SEARCHES)
+        for keyword in ('unslop', 'conversion'):
+            self.assertIn(keyword, queries)
+        cases = {'alternatives': [b'Explore alternatives in the layout.', b'Compare composition concepts.'],
+                 'form-recovery': [b'Form validation.', b'Preserve checkout values.']}
+        for expected, (first, second) in cases.items():
+            a, b = doc('a', first), doc('b', second)
+            self.assertFalse(synthesize([a]))
+            self.assertEqual([d['id'] for d in synthesize([a, b])], [expected])

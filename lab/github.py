@@ -14,6 +14,8 @@ SAFE_FILE = r'[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*'
 DOC_LIMIT = 96 * 1024
 SEARCHES = (
     ('"design" "agent skills"', 'design|ui|frontend|layout|accessibility'),
+    ('"unslop" "skill"', 'unslop|critique|design|frontend'),
+    ('"conversion" "skills" "UX"', 'form|checkout|conversion|landing|usability|ux'),
     ('"motion" "skills"', 'motion|animation|video|timeline'),
     ('"research" "agent skills"', 'research|sources|evidence|compare'),
     ('"testing" "agent skills"', 'test|e2e|playwright'),

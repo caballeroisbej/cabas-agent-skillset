@@ -1,5 +1,9 @@
 # History
 
+## 1.2.0 · 2026-12-14
+
+Added a brand asset check and a three-way visual choice before implementation. Approved edits preserve the existing direction. The commerce guide separates contact from sales and asks for dated evidence. Eight paired planning cases preserve the previous study. The source radar adds searches for Unslop and conversion skills.
+
 ## 1.1.0 · 2026-12-14
 
 Added an editable art direction brief, checkout and control guidance, a three-way browser study, diagram and migration decisions, local preference controls, an optional evidence skill, blinded transfer cases and browser experiments. The original pair remains the default. The radar now checks 40 documents, separates watch-only entries and discounts repeated passages. Only cited candidates receive credit. The installer checks activation metadata and required resources before linking.

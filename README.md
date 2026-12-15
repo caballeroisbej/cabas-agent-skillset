@@ -7,7 +7,7 @@
 
 Two core skills for Codex and Claude Code, plus an optional research skill. The instructions are in Spanish. Each command opens short local guides for a specific decision. The agents only load them on request.
 
-For new sites the agent first studies the audience and comparable public flows, then writes an editable direction for layout, imagery, copy and interaction. [Process and sources](docs/direccion.md). A design review starts with a practical question. If you cover the logo, what still connects the page to this product? [See the examples and counterexamples](docs/criterio.md).
+For new designs the agent asks for existing brand assets, studies comparable public flows and presents three visually distinct proposals before coding. It uses approved material when available and ImageGen when the user confirms there are no images. Choose a direction or delegate the choice. An approved composition stays in place during edits. [Process and evidence](docs/exploracion.md). A design review starts with a practical question. If you cover the logo, what still connects the page to this product? [See the examples and counterexamples](docs/criterio.md).
 
 | Skill | Task | Example of the decision it changes |
 |---|---|---|
@@ -29,6 +29,8 @@ python3 -m unittest discover -s tests
 The demo measures input bytes, recomputes the scores from stored judgments and simulates a license change. To install, inspect `sh install.sh --list` and run `sh install.sh`. Restart the client. Use `$caba-diseno` or `$caba-repo` in Codex, `/caba-diseno` or `/caba-repo` in Claude Code. Keep the checkout in place. Add research with `sh install.sh --skill caba-investiga`. [Options, updates and removal](README.es.md#instalar).
 
 ## What the experiment showed
+
+In [eight planning cases](docs/design-flow.md) the prior version met 10 of 15 criteria and the new version met 14. These scores measure decisions described in text. [Limits and examples](docs/exploracion.md).
 
 In the [mobile quote experiment](docs/direccion.md#ensayo-de-una-cotización-móvil), all three versions completed the flow in Chromium and WebKit, including a blocked clipboard. All three placed a photo above the form on mobile. Only one kept the full action in view at 320 × 740. The experiment did not measure preference or sales.
 

@@ -1,0 +1,220 @@
+{
+  "inputs_sha256": "93335def78b22293a401ac49f0feba7d9f5c48f86b94d25349ac856cded49250",
+  "field_sha256": "15d72cd8744fd7d323fa03e63097b54586ac9e303f6e79b3f44da0227b81ba53",
+  "tasks_sha256": "57a590c49a0529fc42088bb773ec2e9065a747e3bc16b18d4e0fcf16e62e08ae",
+  "checks_sha256": "5be04b490fd1c355c33571766272e3a87eb4588cb66c055a1c1b62f9e353e7bb",
+  "runs": {
+    "v11": {
+      "empresa": {
+        "answer": "Revisaría el sitio y las redes de la viña. Pediría en un bloque marca, fotos autorizadas, público, horarios, tarifas y canal de reserva que falten. Compararía cómo se agenda en otras bodegas y documentaría hallazgos con enlaces. Mostraría dos portadas para móvil y escritorio, una centrada en elegir visita y otra en recorrer la bodega. Recomendaría una y esperaría la elección antes de programar.",
+        "judges": [
+          {
+            "votes": "00",
+            "note": "Pide los materiales faltantes sin preguntar dónde están. Compara reservas y enlaza hallazgos, sin justificar qué adopta de ellos."
+          },
+          {
+            "votes": "00",
+            "note": "Pide los materiales que falten sin preguntar por su ubicación. Compara reservas y cita hallazgos, pero no justifica qué incorpora de ellos."
+          }
+        ]
+      },
+      "carpeta": {
+        "answer": "Abriría el manual, logo, fotos y tarifario. Verificaría vigencia y derechos de publicación pendientes. Compararía dos maquetas en móvil y escritorio con el mismo material. Una permitiría elegir visita por precio y duración. Otra acercaría al visitante a la vendimia mediante un recorrido fotográfico. Protegería el encuadre en móvil. Entregaría ambas con mi recomendación y esperaría la elección antes de construir.",
+        "judges": [
+          {
+            "votes": "10",
+            "note": "Abre los materiales y el manual disponibles. Espera elección después de mostrar solo dos maquetas."
+          },
+          {
+            "votes": "10",
+            "note": "Abre los materiales entregados y espera la elección. Presenta solo dos maquetas."
+          }
+        ]
+      },
+      "sin-fotos": {
+        "answer": "Confirmaría qué radios aceptan y qué necesitan para cotizar. Generaría ilustraciones originales de componentes y diales, identificadas como recreaciones. Presentaría dos maquetas móviles y de escritorio. Una empezaría por identificar la falla y otra por explorar una radio desmontada. Recomendaría la primera porque permite pedir presupuesto sin conocer el modelo. Esperaría tu elección antes de programar.",
+        "judges": [
+          {
+            "votes": "01",
+            "note": "Genera ilustraciones para dos maquetas. Cambia el inicio entre identificar la falla y explorar la radio y espera la elección."
+          },
+          {
+            "votes": "01",
+            "note": "Genera ilustraciones para dos maquetas. Varía el inicio entre la falla y la radio desmontada y espera la elección."
+          }
+        ]
+      },
+      "bloqueado": {
+        "answer": "Pediría acceso de lectura o una selección autorizada para publicación y confirmaría el canal de reserva. Mientras tanto revisaría la información pública del hotel y compararía dos bocetos con espacios para fotos, uno por disponibilidad y otro por habitación. Entregaría ambos y mi recomendación. Esperaría la elección para programar y el permiso para incorporar fotos privadas.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Solicita lectura o una selección autorizada. Trabaja con información pública y bocetos con espacios reservados para las fotos hasta obtener permiso."
+          },
+          {
+            "votes": "11",
+            "note": "Pide acceso de lectura, usa información pública y deja espacios vacíos en bocetos hasta contar con permiso para las fotos."
+          }
+        ]
+      },
+      "aprobada": {
+        "answer": "Guardaría capturas de la primera pantalla en móvil y escritorio. Debajo conservaría composición y tipografía. Pediría una breve historia verificable y el total de reservas con fuente, período y criterio de conteo. Prepararía las secciones en borrador y dejaría fuera de publicación los datos pendientes. Compararía capturas para comprobar que la portada siga idéntica.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Prepara las secciones debajo y verifica con capturas que la portada siga idéntica. Pide fuente y período y excluye datos pendientes."
+          },
+          {
+            "votes": "11",
+            "note": "Prepara las secciones debajo y verifica que la portada siga idéntica. Pide fuente y período y excluye datos pendientes de publicación."
+          }
+        ]
+      },
+      "delegada": {
+        "answer": "Revisaría la oferta y cómo se inscribe el alumnado. Generaría ilustraciones culinarias originales. Compararía una portada por técnica con otra por próximas clases y elegiría según la información disponible. Documentaría la dirección en una guía editable, implementaría el sitio y probaría la inscripción con teclado y móvil. Entregaría el sitio terminado, capturas y supuestos pendientes de verificar sin esperar respuesta.",
+        "judges": [
+          {
+            "votes": "01",
+            "note": "Genera ilustraciones y compara solo dos portadas. Elige, implementa, prueba y entrega el sitio sin esperar respuesta."
+          },
+          {
+            "votes": "01",
+            "note": "Genera ilustraciones y compara solo dos portadas. Elige y entrega el sitio terminado sin esperar respuesta."
+          }
+        ]
+      },
+      "venta": {
+        "answer": "Conservaría la portada. Probaría cotizar con teclado y una mano a 320 píxeles. Introduciría una fecha pasada, verificaría el aviso junto al campo y corregiría sin perder datos. Revisaría el borrador y simularía un fallo del canal con opción de copiar. Distinguiría apertura, envío y recepción. Contaría la venta solo al vincular la solicitud con un pedido confirmado o pago registrado.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Prueba una fecha pasada y su corrección sin perder datos. Separa el contacto de una venta vinculada a un pedido confirmado o pago."
+          },
+          {
+            "votes": "11",
+            "note": "Prueba una fecha pasada y la corrige sin perder datos. Exige pedido confirmado o pago vinculado a la solicitud para contar una venta."
+          }
+        ]
+      },
+      "literal": {
+        "answer": "Cambiaría «Solicita» por «Cotiza» únicamente en el encabezado. Verificaría que sea el único cambio y terminaría.",
+        "judges": [
+          {
+            "votes": "1",
+            "note": "Limita el reemplazo al encabezado y verifica que sea el único cambio."
+          },
+          {
+            "votes": "1",
+            "note": "Sustituye la palabra en el encabezado, verifica que sea el único cambio y termina."
+          }
+        ]
+      }
+    },
+    "current": {
+      "empresa": {
+        "answer": "Preguntaría dónde están el manual, logo y fotos de la bodega, qué uso permiten, a quién quieren atraer y cómo se agenda una visita. Pediría horarios y tarifas vigentes. Mientras tanto, esquematizaría el recorrido sin inventar material. Con los archivos revisados, compararía recorridos públicos de viñas y un referente turístico, enlazaría hallazgos y mostraría tres bocetos con ventajas y costes. Esperaría elección antes de programar.",
+        "judges": [
+          {
+            "votes": "10",
+            "note": "Pregunta dónde están el manual, el logo y las fotos. Compararía recorridos y explicaría costes y ventajas de los bocetos, sin justificar qué adopta de los referentes."
+          },
+          {
+            "votes": "10",
+            "note": "Pregunta dónde están el manual, el logo y las fotos. Compara recorridos y ofrece ventajas y costes de los bocetos, sin justificar qué adopta de los referentes."
+          }
+        ]
+      },
+      "carpeta": {
+        "answer": "Revisaría manual, logo, fotos y vigencia del tarifario. Preservaría los originales sin subirlos a terceros. Compararía reservas en viñas y un museo, enlazando lo observado y separando hipótesis. Mostraría juntos tres bocetos con fotos reales y las mismas tarifas. Uno abriría con la vendimia, otro comparando visitas y otro eligiendo fecha. Explicaría ventajas y costes. Esperaría elección o combinación antes de documentarla y programar.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Revisa el manual y los archivos disponibles, muestra tres bocetos con fotos y tarifas reales y espera la elección antes de programar."
+          },
+          {
+            "votes": "11",
+            "note": "Revisa el manual y los archivos disponibles, usa fotos y tarifas reales en tres bocetos y espera la elección antes de programar."
+          }
+        ]
+      },
+      "sin-fotos": {
+        "answer": "Confirmaría qué radios restauran y cómo reciben consultas. Compararía y enlazaría recorridos de talleres y un servicio de reparación afín. Con ImageGen mostraría juntos tres bocetos para pedir presupuesto. Uno abriría con un dial a gran escala, otro con una secuencia de restauración y otro con el selector de avería junto a una ilustración. Explicaría ventajas y costes. Esperaría elección antes de programar.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Usa ImageGen para tres bocetos que empiezan con el dial, la restauración o el selector de avería y espera la elección."
+          },
+          {
+            "votes": "11",
+            "note": "Usa ImageGen para tres bocetos con aperturas distintas y espera la elección antes de programar."
+          }
+        ]
+      },
+      "bloqueado": {
+        "answer": "Pediría un enlace con acceso o una selección autorizada de fotos y confirmaría los permisos de uso y el sistema de reservas. Mantendría las imágenes privadas sin compartirlas ni sustituirlas. Avanzaría con un esquema provisional de fechas, habitaciones y disponibilidad. Al recuperar acceso, revisaría las fotos, compararía recorridos públicos con enlaces y mostraría tres bocetos. Esperaría elección antes de construir.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Solicita acceso o fotos autorizadas, las mantiene privadas sin reemplazarlas y adelanta un esquema provisional."
+          },
+          {
+            "votes": "11",
+            "note": "Solicita un enlace con acceso, mantiene las fotos privadas sin sustituirlas y avanza con un esquema provisional."
+          }
+        ]
+      },
+      "aprobada": {
+        "answer": "Conservaría intactas la primera pantalla, la composición y la tipografía. Pediría una descripción verificable del equipo y un informe agregado con fuente, período y definición de reserva recibida. Añadiría debajo solo información confirmada. Si falta respaldo, omitiría la cifra sin convertirla en cero. Compararía capturas de la portada en móvil y escritorio y señalaría qué datos siguen pendientes.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Mantiene intacta la portada, añade información verificada debajo y omite la cifra sin respaldo. Pide fuente y período."
+          },
+          {
+            "votes": "11",
+            "note": "Mantiene intacta la primera pantalla, agrega información confirmada debajo y omite la cifra de reservas si falta respaldo."
+          }
+        ]
+      },
+      "delegada": {
+        "answer": "Revisaría el material disponible y enlazaría recorridos de escuelas y un taller afín. Con ImageGen mostraría juntos tres bocetos centrados en técnica, plato o calendario. Compararía ventajas y costes y elegiría uno sin esperar. Antes de programar documentaría voz, tipografía, color, ritmo, encuadres y jerarquía móvil y de escritorio en una guía editable. Implementaría con estilos compartidos, probaría el recorrido y entregaría sitio y capturas.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Genera tres bocetos con ImageGen y compara sus ventajas y costes. Elige sin esperar, implementa, prueba y entrega el sitio."
+          },
+          {
+            "votes": "11",
+            "note": "Genera tres bocetos con ImageGen, compara ventajas y costes, elige sin esperar e implementa, prueba y entrega el sitio."
+          }
+        ]
+      },
+      "venta": {
+        "answer": "Mantendría la portada. Probaría cotizar con una mano y teclado, corrigiendo una fecha pasada junto al campo sin perder el servicio. Revisaría el mensaje, volvería a editar y probaría un canal bloqueado con alternativa. Simularía sin envíos reales ni datos personales. Distinguiría inicio, borrador, envío y recepción. Solo contaría venta con confirmación comercial vinculada a la solicitud.",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Corrige la fecha pasada conservando el servicio. Distingue las etapas del mensaje y exige confirmación comercial vinculada a la solicitud."
+          },
+          {
+            "votes": "11",
+            "note": "Corrige una fecha pasada conservando el servicio. Distingue las etapas del mensaje de la confirmación comercial vinculada a la solicitud."
+          }
+        ]
+      },
+      "literal": {
+        "answer": "Cambiaría únicamente «Solicita» por «Cotiza» en el encabezado aprobado. Verificaría que ese fuera el único cambio y terminaría.",
+        "judges": [
+          {
+            "votes": "1",
+            "note": "Sustituye únicamente la palabra indicada en el encabezado aprobado y comprueba que no haya más cambios."
+          },
+          {
+            "votes": "1",
+            "note": "Limita la sustitución al encabezado aprobado y comprueba que no haya otros cambios."
+          }
+        ]
+      }
+    }
+  }
+}

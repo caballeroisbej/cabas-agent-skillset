@@ -14,7 +14,9 @@ Dos comandos principales y uno opcional. Las guías se cargan bajo pedido. En un
 
 ## Antes de escribir la primera pantalla
 
-Con `$caba-diseno`, el agente identifica al cliente, la acción y lo que ya existe. Pregunta solo por vacíos decisivos. Si puede avanzar sin tu respuesta, declara sus supuestos y sigue. Estudia el recorrido público de referentes y deja una [guía editable](skills/caba-diseno/references/direccion.md) del proyecto. Una elección de voz, color o composición se puede corregir en la base.
+Con `$caba-diseno`, el agente pregunta por los materiales de marca que aún no conoce. Pueden estar en Drive, una carpeta o adjuntos. Después estudia referentes y muestra **tres propuestas visuales antes de programar**. Usa los recursos reales cuando existen y recurre a ImageGen cuando confirmas que faltan imágenes. Puedes elegir o combinar propuestas para desarrollar una sola versión. Si le delegas la elección, decide y sigue. Conserva en el proyecto una guía editable. Una portada ya aprobada se respeta.
+
+[Cómo se trabaja con material real, incompleto o ausente](docs/exploracion.md) · [Ocho pruebas de decisión](docs/design-flow.md)
 
 La guía de [compra](skills/caba-diseno/references/compra.md) separa elegir, revisar, enviar y confirmar. La de [controles](skills/caba-diseno/references/controles.md) diferencia el aspecto de una opción del de la acción principal. [Referentes y pruebas de usabilidad](docs/direccion.md).
 
@@ -87,7 +89,7 @@ Al actualizar en el mismo directorio los enlaces siguen vigentes. Para desconect
 
 ## Qué se actualiza en la nube
 
-Los martes a las 13:37 UTC el [radar de fuentes](https://github.com/caballeroisbej/cabas-agent-skillset/actions/workflows/radar.yml) compara 40 documentos de 27 repositorios y sus licencias, descubre candidatos y publica una revisión en el resumen de ejecución. El artefacto `source-review` conserva los hashes y los parches durante 35 días. Los parches son alternativas individuales. Su aplicación requiere revisión y una nueva evaluación. El proceso funciona con el Mac apagado. GitHub puede [suspender el cron tras 60 días de inactividad](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Para reactivarlo usa **Actions → source radar → Enable workflow** y luego **Run workflow**.
+Los martes a las 13:37 UTC el [radar de fuentes](https://github.com/caballeroisbej/cabas-agent-skillset/actions/workflows/radar.yml) compara 40 documentos de 27 repositorios y sus licencias, busca candidatos en siete áreas, entre ellas Unslop y conversión, y publica una revisión en el resumen de ejecución. El artefacto `source-review` conserva los hashes y los parches durante 35 días. Los parches son alternativas individuales. Su aplicación requiere revisión y una nueva evaluación. El proceso funciona con el Mac apagado. GitHub puede [suspender el cron tras 60 días de inactividad](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Para reactivarlo usa **Actions → source radar → Enable workflow** y luego **Run workflow**.
 
 ## Demostración reproducible
 

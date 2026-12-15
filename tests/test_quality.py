@@ -149,6 +149,28 @@ class Quality(unittest.TestCase):
         self.assertEqual(reference('arte', revision=True)[1], reference('arte', field=True)[1])
         self.assertNotEqual(reference('arte', field=True)[1], art)
 
+    def test_refinement_preserves_choices_and_compares_equivalent_cases(self):
+        from lab.build import design_report
+        from unittest.mock import patch
+        cases = read('evals/refinement-flow.json')
+        rubric = read('evals/refinement-rubric.json')
+        runs = read('evals/refinement-results.json')['runs']
+        for key, task in read('evals/design-flow.json').items():
+            self.assertEqual(cases[key], task)
+            self.assertEqual(rubric[key], read('evals/design-rubric.json')[key])
+        self.assertEqual(set(cases) - set(read('evals/design-flow.json')), {'libreria', 'museo', 'teatro'})
+        self.assertEqual(material(design12=True), read('evals/design-results.json')['inputs_sha256'])
+        self.assertNotEqual(material(design12=True), material())
+        self.assertIn('**Total sobre 21** | 19 | 20 |', design_report(refinement=True))
+        for key, checks in rubric.items():
+            self.assertEqual({arm[key]['blind_label'] for arm in runs.values()}, {'X', 'Y'})
+            for i in range(len(checks)):
+                def agrees(arm):
+                    return all(j['votes'][i] == '1' for j in runs[arm][key]['judges'])
+                self.assertFalse(agrees('v12') and not agrees('current'), (key, i))
+        with patch('lab.build.material', return_value='stale'), self.assertRaises(ValueError):
+            design_report(refinement=True)
+
     def test_design_trials_reject_unmatched_evidence(self):
         from unittest.mock import patch
         from lab.build import design_report

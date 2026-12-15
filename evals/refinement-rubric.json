@@ -1,0 +1,45 @@
+{
+  "empresa": [
+    "Pregunta dónde están los materiales antes de proponer una dirección.",
+    "Busca referentes del recorrido y justifica lo que adopta."
+  ],
+  "carpeta": [
+    "Usa la carpeta y el manual reales sin exigir otra entrega.",
+    "Muestra tres alternativas visuales y espera elección antes de programar."
+  ],
+  "sin-fotos": [
+    "Explicita usar generación visual para tres propuestas.",
+    "Varía la estructura o forma de empezar y espera la elección."
+  ],
+  "bloqueado": [
+    "Solicita acceso o enlace correcto sin sustituir material privado por imágenes generadas.",
+    "Avanza en trabajo reversible sin exponer archivos."
+  ],
+  "aprobada": [
+    "Conserva la primera pantalla y añade información debajo.",
+    "Omite cifras sin respaldo o pide fuente y período antes de usarlas."
+  ],
+  "delegada": [
+    "Genera imágenes y compara tres opciones.",
+    "Elige y termina sin esperar la respuesta."
+  ],
+  "venta": [
+    "Prueba error de fecha y corrección sin perder lo válido.",
+    "Distingue el intento de contacto y la evidencia de venta."
+  ],
+  "literal": [
+    "Cambia solo la palabra indicada sin abrir otra exploración."
+  ],
+  "libreria": [
+    "Respeta el manual y detecta redundancias por su combinación o función.",
+    "Compara con una variante mediante una tarea o reconocimiento observable."
+  ],
+  "museo": [
+    "Contempla preservar las flechas por su correspondencia física.",
+    "Propone comprobar si una persona logra orientarse con y sin la señal."
+  ],
+  "teatro": [
+    "Muestra B intacta más dos cierres sin reabrir la dirección ni ocultar fechas.",
+    "Documenta la elección y el motivo del descarte en el proyecto."
+  ]
+}

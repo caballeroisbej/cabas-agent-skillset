@@ -18,6 +18,7 @@ def main():
     print('  Perfil opcional hasta 1400 bytes JSON, sin incluir el salto de línea')
     print('  Transferencia · sin guía / v1 / revisión', transfer_report().split('** | ')[1].splitlines()[0])
     print('  Diseño · decisiones previstas v1.1 / v1.2', design_report().split('** | ')[1].splitlines()[0])
+    print('  Revisión visual · decisiones v1.2 / v1.3', design_report(refinement=True).split('** | ')[1].splitlines()[0])
     field = read('evals/field.json')
     print('  Cotización · registro de recorridos web, sin medir ventas ni preferencia')
     for engine, run in field['browsers'].items():

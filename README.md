@@ -30,6 +30,8 @@ The demo measures input bytes, recomputes the scores from stored judgments and s
 
 ## What the experiment showed
 
+In [eleven paired planning cases](docs/refinement.md), v1.2 earned 19/21 and v1.3 earned 20/21. Only the record of a design choice improved. Both kept useful conventions. Human visual preference remains unmeasured.
+
 In [eight planning cases](docs/design-flow.md) the prior version met 10 of 15 criteria and the new version met 14. These scores measure decisions described in text. [Limits and examples](docs/exploracion.md).
 
 In the [mobile quote experiment](docs/direccion.md#ensayo-de-una-cotización-móvil), all three versions completed the flow in Chromium and WebKit, including a blocked clipboard. All three placed a photo above the form on mobile. Only one kept the full action in view at 320 × 740. The experiment did not measure preference or sales.

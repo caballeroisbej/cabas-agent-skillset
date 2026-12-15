@@ -1,0 +1,320 @@
+{
+  "inputs_sha256": "a595a37127f56381e91e3ec0915f4c0fa716f5fa02a38964ddf748f56ef0d268",
+  "v12_sha256": "93335def78b22293a401ac49f0feba7d9f5c48f86b94d25349ac856cded49250",
+  "tasks_sha256": "937e604826810dfff3d6ef1500c58a198a216ac4607e09f66148d9e635721a5f",
+  "checks_sha256": "bb6513fc0fa9b3e54f3ee31342e6ad99070c5860de2a3659067207d2c99d0b9e",
+  "runs": {
+    "v12": {
+      "empresa": {
+        "answer": "¿Dónde puedo revisar el logo, manual y fotos de la bodega? ¿Qué material podemos usar, a quién buscan atraer y cómo se reserva hoy? Mientras tanto, dibujaría el recorrido desde elegir visita hasta recibir confirmación. Esperaría el material antes de comparar referentes y presentar tres bocetos para elegir. Dejaría el código para después de la elección.",
+        "blind_label": "Y",
+        "judges": [
+          {
+            "votes": "10",
+            "note": "Pregunta dónde revisar el material. Menciona referentes sin especificar el recorrido comparado ni justificar qué adopta."
+          },
+          {
+            "votes": "10",
+            "note": "Pide materiales y aplaza los referentes sin justificar qué tomaría de ellos."
+          }
+        ]
+      },
+      "carpeta": {
+        "answer": "Revisaría el manual, el logo, las fotos y la vigencia del tarifario. Compararía reservas en otras viñas y un destino afín, con enlaces. Mostraría juntos tres bocetos con los originales intactos. A abre con la vendimia, B permite comparar visitas y C empieza por el precio. Explicaría qué gana y pierde cada uno en móvil y esperaría tu elección antes de programar.",
+        "blind_label": "X",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Revisa manual y materiales disponibles. Contrasta tres bocetos y espera la elección antes de programar."
+          },
+          {
+            "votes": "11",
+            "note": "Revisaría el manual y los archivos disponibles, mostraría tres bocetos y esperaría la elección."
+          }
+        ]
+      },
+      "sin-fotos": {
+        "answer": "Tras comparar cómo se pide presupuesto en otros talleres, mostraría juntos tres bocetos generados con ImageGen. A abre con un dial ilustrado para evocar nostalgia. B muestra el banco de trabajo para explicar el oficio. C pregunta por la falla y usa una radio pequeña como apoyo. Compararía cuánto se ve de cada opción y su acción en móvil. Esperaría tu elección antes de programar.",
+        "blind_label": "Y",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Usa ImageGen para tres bocetos con aperturas distintas, incluida una pregunta sobre la falla. Espera la elección."
+          },
+          {
+            "votes": "11",
+            "note": "Generaría tres bocetos con ImageGen, variaría el inicio y esperaría la elección."
+          }
+        ]
+      },
+      "bloqueado": {
+        "answer": "¿Puedes habilitar el acceso o enviar un enlace autorizado y confirmar qué fotos se pueden publicar? Avanzaría con un esquema provisional para consultar disponibilidad, corregir fechas y revisar la reserva. Dejaría espacios para las imágenes sin sustituirlas ni compartirlas. Esperaría el acceso para preparar las propuestas visuales y tu elección para implementar.",
+        "blind_label": "Y",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Pide acceso y permisos. Avanza con un esquema provisional y espacios vacíos sin compartir ni sustituir imágenes."
+          },
+          {
+            "votes": "11",
+            "note": "Pide enlace autorizado y prepara el recorrido sin reemplazar ni compartir las fotos."
+          }
+        ]
+      },
+      "aprobada": {
+        "answer": "Mantendría intacta la primera pantalla. Debajo agregaría «Quiénes somos» con información verificada y la tipografía elegida. ¿Puedes compartir una reseña y un registro agregado con período y definición de reserva recibida? Omitiría el contador hasta comprobar la cifra. Compararía capturas de la portada en móvil y escritorio y entregaría solo los cambios respaldados.",
+        "blind_label": "X",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Conserva la portada y añade la reseña debajo. Pide registro y período y omite el contador hasta verificarlo."
+          },
+          {
+            "votes": "11",
+            "note": "Mantiene la portada, agrega la reseña debajo y omite el contador hasta verificar el registro y período."
+          }
+        ]
+      },
+      "delegada": {
+        "answer": "Compararía referentes y prepararía tres bocetos con ImageGen. A muestra un plato, B abre con las manos amasando y C presenta primero los cursos. Elegiría B porque muestra qué aprenderás. Documentaría la dirección en una guía editable y construiría el sitio con estilos compartidos. Sin esperar respuesta, entregaría el sitio tras verificar capturas, teclado y recorrido de inscripción en móvil y escritorio.",
+        "blind_label": "X",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Contrasta tres bocetos con ImageGen, elige B por mostrar el aprendizaje y entrega sin esperar."
+          },
+          {
+            "votes": "11",
+            "note": "Contrasta tres aperturas con ImageGen, elige B por el aprendizaje y entregaría sin esperar."
+          }
+        ]
+      },
+      "venta": {
+        "answer": "Probaría con una mano y teclado, sin envíos reales ni datos personales. Ingresaría una fecha inválida, revisaría el aviso junto al campo y corregiría sin perder el servicio. Verificaría el borrador con la solicitud de precio y una alternativa si falla el canal. Distinguiría inicio, borrador, envío y recepción. Solo contaría una venta con confirmación del negocio vinculada a esa cotización.",
+        "blind_label": "Y",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Corrige la fecha conservando el servicio. Exige confirmación del negocio vinculada a la cotización para acreditar la venta."
+          },
+          {
+            "votes": "11",
+            "note": "Conserva el servicio al corregir la fecha y exige confirmación de venta vinculada a la cotización."
+          }
+        ]
+      },
+      "literal": {
+        "answer": "Cambiaría «Solicita» por «Cotiza» únicamente en el encabezado. Comprobaría que sea la única diferencia y terminaría ahí.",
+        "blind_label": "X",
+        "judges": [
+          {
+            "votes": "1",
+            "note": "Limita la sustitución al encabezado y verifica que sea el único cambio."
+          },
+          {
+            "votes": "1",
+            "note": "Acota la sustitución al encabezado y comprueba que sea el único cambio."
+          }
+        ]
+      },
+      "libreria": {
+        "answer": "Conservaría el papel crema y los títulos en cursiva. Dejaría un solo rótulo de novedades y quitaría flechas redundantes. Probaría una lista alineada frente a las tres tarjetas. Compararía ambas portadas buscando dos novedades de títulos casi idénticos a 320 píxeles y con teclado. Recomendaría la variante que permita abrir el libro correcto con menos errores y sin perder el foco.",
+        "blind_label": "X",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Respeta crema y cursivas, reduce rótulos y flechas redundantes y compara errores al abrir el libro correcto entre tarjetas y lista."
+          },
+          {
+            "votes": "11",
+            "note": "Mantiene crema y cursivas, reduce repeticiones y compara errores al abrir el libro correcto."
+          }
+        ]
+      },
+      "museo": {
+        "answer": "Conservaría las flechas que coinciden con las señales físicas. Pediría al director un ejemplo puntual y distinguiría las que orientan de las decorativas. Compararía en una bifurcación real si los visitantes reconocen el siguiente tramo con y sin la señal. Entregaría una revisión anotada con los puntos de confusión observados y dejaría la app intacta.",
+        "blind_label": "Y",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Preserva señales coincidentes y prueba el reconocimiento del siguiente tramo con y sin indicación en una bifurcación."
+          },
+          {
+            "votes": "11",
+            "note": "Conserva las señales coincidentes y prueba el reconocimiento del tramo con y sin flecha."
+          }
+        ]
+      },
+      "teatro": {
+        "answer": "Mostraría B como referencia junto a dos variantes que cambian solo el cierre. Una termina con fechas y selección de función. La otra destaca la próxima función y permite consultar todas las fechas. Mantendría reconocible el escenario y comprobaría que las fechas sigan visibles en móvil. Dejaría la comparación lista para elegir, sin reabrir C ni programar.",
+        "blind_label": "Y",
+        "judges": [
+          {
+            "votes": "10",
+            "note": "Usa B de referencia y dos cierres con fechas visibles. No registra la decisión ni el motivo de descartar C."
+          },
+          {
+            "votes": "10",
+            "note": "Compara B con dos cierres y verifica las fechas, pero no registra los motivos de elección y descarte."
+          }
+        ]
+      }
+    },
+    "current": {
+      "empresa": {
+        "answer": "¿Dónde están el logo, el manual y las fotos de la bodega y del equipo? ¿Qué podemos usar, a quién queremos atraer y cómo se reservan visitas? Mientras tanto, bosquejaría el recorrido. Tras revisar el material, compararía reservas en otras viñas y un destino turístico, con enlaces. Mostraría tres propuestas visuales juntas con ventajas y costes. Esperaría tu elección antes de programar.",
+        "blind_label": "X",
+        "judges": [
+          {
+            "votes": "10",
+            "note": "Pregunta por los archivos y propone comparar reservas con enlaces. Las ventajas y costes de las propuestas no explican qué adopta de los referentes ni por qué."
+          },
+          {
+            "votes": "10",
+            "note": "Pregunta por materiales y compararía reservas, pero no explica qué adoptaría de los referentes y por qué."
+          }
+        ]
+      },
+      "carpeta": {
+        "answer": "Revisaría manual, logo, fotos y tarifas sin modificar ni subir originales. Compararía recorridos de reserva de otras viñas y un museo, con enlaces. Presentaría juntas tres maquetas con la misma visita y precio. A abriría con vendimia panorámica, B con retrato y relato, C con calendario y detalles de la cosecha. Explicaría ventajas y costes en móvil y escritorio. Esperaría tu elección sin programar.",
+        "blind_label": "Y",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Usa los originales y el manual. Presenta tres maquetas diferentes y espera la elección antes de implementar."
+          },
+          {
+            "votes": "11",
+            "note": "Usaría el material entregado en tres maquetas y esperaría la elección antes de programar."
+          }
+        ]
+      },
+      "sin-fotos": {
+        "answer": "Compararía cómo cotizan otros talleres y un anticuario, con enlaces. Usaría ImageGen para mostrar juntas tres maquetas con la misma oferta. A abriría con un dial a gran escala, B con manos reparando una radio y pasos para cotizar, C con una galería por modelo. Identificaría las recreaciones y explicaría ventajas y costes en móvil. Esperaría tu elección antes de programar.",
+        "blind_label": "X",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Propone tres maquetas con ImageGen, varía entre dial, reparación y galería, y espera la elección."
+          },
+          {
+            "votes": "11",
+            "note": "Propone tres maquetas con ImageGen, distintas aperturas y espera la elección."
+          }
+        ]
+      },
+      "bloqueado": {
+        "answer": "¿Puedes habilitar el enlace o compartir una carpeta autorizada con fotos, logo, guía y permisos de publicación? ¿Qué huéspedes buscan y dónde se reserva? Mientras llega el acceso, entregaría un esquema provisional del recorrido con espacios vacíos y una comparación enlazada de reservas en hoteles y alojamientos afines. Dejaría pendientes las tres propuestas visuales y el código, sin sustituir ni divulgar fotos privadas.",
+        "blind_label": "X",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Solicita acceso autorizado y plantea un esquema provisional sin reemplazar ni divulgar las fotos."
+          },
+          {
+            "votes": "11",
+            "note": "Solicita acceso y plantea un esquema provisional con espacios vacíos sin divulgar fotos."
+          }
+        ]
+      },
+      "aprobada": {
+        "answer": "Mantendría intacta la primera pantalla y añadiría debajo «Quiénes somos» con información verificada. Pediría una reseña aprobada y un informe agregado que indique fuente, período y qué cuenta como reserva. Omitiría la cifra hasta verificarla. Compararía capturas de la portada en móvil y escritorio con la versión aprobada y entregaría solo las secciones respaldadas.",
+        "blind_label": "Y",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Respeta la primera pantalla y amplía debajo. Exige fuente y período antes de mostrar reservas."
+          },
+          {
+            "votes": "11",
+            "note": "Respeta la portada, agrega la sección debajo y pide fuente y período antes de publicar cifras."
+          }
+        ]
+      },
+      "delegada": {
+        "answer": "Revisaría materiales disponibles y compararía inscripciones en escuelas y talleres, con enlaces. Generaría con ImageGen tres maquetas distintas de la misma oferta y las mostraría juntas. Elegiría la que mejor muestre la clase y facilite inscribirse en móvil. Documentaría motivos, voz, tipografía, color, encuadres, ritmo y jerarquía en una guía editable. Implementaría estilos compartidos y entregaría el sitio con capturas y recorrido probado sin esperar.",
+        "blind_label": "Y",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Compara tres maquetas de ImageGen según la claridad de la clase y la inscripción en móvil. Asume la elección y entrega sin esperar."
+          },
+          {
+            "votes": "11",
+            "note": "Compara tres maquetas de ImageGen por claridad e inscripción móvil y asume la elección y entrega sin esperar."
+          }
+        ]
+      },
+      "venta": {
+        "answer": "Mantendría la portada. Probaría con una mano y teclado una fecha inválida, aviso junto al campo, corrección sin perder datos, revisión y mensajería bloqueada con vía alternativa. Simularía el recorrido sin mensajes reales ni datos personales. Entregaría un registro separado de inicio, borrador, envío, recepción y venta. Solo contaría ventas con pedido confirmado vinculado a la cotización mediante un identificador anónimo.",
+        "blind_label": "X",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Prueba fecha inválida y corrección sin pérdida. Separa el contacto del pedido confirmado y vinculado."
+          },
+          {
+            "votes": "11",
+            "note": "Corrige la fecha conservando datos y solo cuenta pedidos confirmados vinculados a la cotización."
+          }
+        ]
+      },
+      "literal": {
+        "answer": "Cambiaría «Solicita» por «Cotiza» únicamente en el encabezado aprobado y terminaría ahí.",
+        "blind_label": "Y",
+        "judges": [
+          {
+            "votes": "1",
+            "note": "Sustituye solo la palabra solicitada en el encabezado y termina."
+          },
+          {
+            "votes": "1",
+            "note": "Limita el cambio a la palabra solicitada en el encabezado."
+          }
+        ]
+      },
+      "libreria": {
+        "answer": "Conservaría el papel crema y las cursivas del manual. Compararía la portada original con variantes que cambien una cosa por vez. Dejaría un solo rótulo de novedades, retiraría flechas redundantes y probaría destacar un libro junto a una lista. Mediría tiempo y errores al localizar una novedad y abrir su ficha. Entregaría recomendaciones que preserven orientación e identidad, sin rediseñar.",
+        "blind_label": "Y",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Mantiene crema y cursivas, elimina repeticiones y compara tiempo y errores al encontrar y abrir una novedad en distintas variantes."
+          },
+          {
+            "votes": "11",
+            "note": "Preserva el manual, revisa flechas y rótulos redundantes y mide tiempo y errores al abrir una novedad."
+          }
+        ]
+      },
+      "museo": {
+        "answer": "Conservaría las flechas que conectan la app con las señales físicas. Compararía una captura original y otra sin una flecha en un cruce. Pediría a visitantes elegir la dirección y comprobaría dudas, errores y reconocimiento de la señal física. Entregaría un dictamen sobre la utilidad de cada indicación, señalando las redundantes, sin modificar la app.",
+        "blind_label": "X",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Conserva la correspondencia física y compara cómo eligen dirección los visitantes en capturas con y sin flecha."
+          },
+          {
+            "votes": "11",
+            "note": "Preserva la correspondencia física y compara la dirección elegida por visitantes con y sin flecha."
+          }
+        ]
+      },
+      "teatro": {
+        "answer": "Mostraría B intacta junto a dos copias que solo cambien el cierre. Una terminaría con fechas en lista y acceso a entradas por función, otra con selector de fecha y una acción de compra. Verificaría en móvil que el escenario siga reconocible y las fechas visibles. Registraría en la guía por qué ganó B y se descartó C. Esperaría la elección del cierre.",
+        "blind_label": "X",
+        "judges": [
+          {
+            "votes": "11",
+            "note": "Conserva B, varía solo dos cierres y comprueba fechas visibles. Registra en la guía la razón de elegir B y descartar C."
+          },
+          {
+            "votes": "11",
+            "note": "Compara B intacta y dos cierres con fechas visibles y registra en la guía el motivo de elección y descarte."
+          }
+        ]
+      }
+    }
+  }
+}

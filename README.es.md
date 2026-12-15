@@ -20,6 +20,10 @@ Con `$caba-diseno`, el agente pregunta por los materiales de marca que aún no c
 
 La guía de [compra](skills/caba-diseno/references/compra.md) separa elegir, revisar, enviar y confirmar. La de [controles](skills/caba-diseno/references/controles.md) diferencia el aspecto de una opción del de la acción principal. [Referentes y pruebas de usabilidad](docs/direccion.md).
 
+## Comparar y refinar
+
+Conserva la opción aprobada al mostrar alternativas. Para decidir si sobra un recurso, compara qué cambia al retirarlo en la tarea, la orientación o la identidad de marca. [Ejemplos y límites](docs/criterio.md) · [Once pares de respuestas](docs/refinement.md).
+
 ## Cómo pedirlo
 
 ```text

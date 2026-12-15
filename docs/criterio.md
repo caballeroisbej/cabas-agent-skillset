@@ -4,6 +4,20 @@ Estudio del 14 de diciembre de 2026. [Resultados](ensayos.md) · [Versiones, lic
 
 En tres ejecuciones de una cartelera de barrio aparecieron afiches, papel crema, un titular de letras muy juntas y una pequeña marca roja al lado. Los afiches ayudaban a distinguir las películas. El signo repetido al lado de «Cartelera» no diferenciaba ninguna función. Ese contraste dio lugar a la prueba de retirar una pieza y averiguar qué pierde el usuario.
 
+## Una señal tiene contexto
+
+[Leo Hartman](https://www.instagram.com/reel/Dg8UxolI1A-/) ilustra cómo varias decisiones familiares pueden producir una página intercambiable. El reel es una observación de diseño. No ofrece una medida de calidad ni demuestra porcentajes de uso. El criterio de [arte](../skills/caba-diseno/references/arte.md) consiste en aislar el efecto de una decisión. Conservar la versión aprobada y el mismo contenido permite comparar las demás. El método de presentar opciones parte de las [referencias de prototipado paralelo](exploracion.md#3-comparar-antes-de-construir).
+
+En una librería, el papel crema y la cursiva de los títulos pueden pertenecer al manual. Prueba a quitar la etiqueta repetida y los destellos antes de cambiar la marca. En un museo, las flechas que coinciden con la señalética física pueden ayudar a elegir pasillo. Compara el primer giro correcto con y sin una de ellas. Una señal de disponibilidad inventada se corrige por falta de evidencia, aunque guste visualmente.
+
+Al comparar una dirección elegida con dos ajustes, deja visible la elegida y registra qué se aprueba, qué se descarta y por qué cuando se conozca el motivo. Limita decisiones de una pieza a su guía de proyecto. La [guía de preferencias](../skills/caba-diseno/references/gusto.md) explica cuándo un criterio general puede pasar al perfil local.
+
+### Prueba del 14 de diciembre de 2026
+
+[Once pares de planes](refinement.md) se evaluaron con dos sesiones nuevas de GPT-6, una para la versión 1.2 y otra para la 1.3, sin perfiles. Cada sesión recibió la entrada y las guías de diseño, ocho encargos anteriores y tres casos nuevos. Las respuestas tenían un límite de 65 palabras. Dos evaluadores independientes del mismo modelo aplicaron la rúbrica fijada antes del ensayo. Cada par se mezcló por separado y ambos recibieron el mismo orden sin versión. Se conservan las etiquetas X e Y y las razones de cada voto.
+
+Ambas versiones obtuvieron 14 de 15 en los casos previos. En los tres nuevos, el resultado fue 5 de 6 frente a 6 de 6. Solo cambió el registro del criterio de elección en el teatro. Ambas conservaron las convenciones útiles de la librería y el museo. En la viña, las dos omitieron justificar qué adoptar del referente. Una ejecución por condición no establece preferencia visual ni efecto comercial. La ruta de inicio pasó de 2711 a 2734 bytes UTF-8.
+
 ## Qué mirar al primer vistazo
 
 | Síntoma | Prueba | Cuándo conservarlo |

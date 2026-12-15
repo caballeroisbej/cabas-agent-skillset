@@ -1,5 +1,9 @@
 # History
 
+## 1.3.0 · 2026-12-14
+
+Review visual cues in context. Keep the approved design visible during comparisons and record the reasons for each choice in the project. [Eleven planning cases](docs/refinement.md) compare the current guidance with the preserved 1.2 inputs.
+
 ## 1.2.0 · 2026-12-14
 
 Added a brand asset check and a three-way visual choice before implementation. Approved edits preserve the existing direction. The commerce guide separates contact from sales and asks for dated evidence. Eight paired planning cases preserve the previous study. The source radar adds searches for Unslop and conversion skills.

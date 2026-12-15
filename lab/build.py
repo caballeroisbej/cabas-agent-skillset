@@ -28,7 +28,7 @@ def canonical(path):
 REVISION = ('ui', 'arte', 'motion', 'video', 'mapa', 'gusto', 'repo', 'cambio', 'access', 'test', 'evidencia')
 
 
-def reference(name, pilot=False, *, v1=False, revision=False, field=False):
+def reference(name, pilot=False, *, v1=False, revision=False, field=False, design12=False):
     skill = OWNERS[name]
     if pilot or v1:
         if name not in LEGACY:
@@ -48,12 +48,18 @@ def reference(name, pilot=False, *, v1=False, revision=False, field=False):
             guide = snapshot / guide.name
     if revision and skill == 'caba-diseno':
         entry = ROOT / 'evals/revision/caba-diseno.md'
+    if design12 and skill == 'caba-diseno':
+        snapshot = ROOT / 'evals/design-v12'
+        entry = snapshot / (skill + '.md')
+        if (snapshot / guide.name).is_file():
+            guide = snapshot / guide.name
     return canonical(entry), canonical(guide)
 
 
-def material(pilot=False, *, v1=False, revision=False, field=False):
+def material(pilot=False, *, v1=False, revision=False, field=False, design12=False):
     names = LEGACY if pilot or v1 else REVISION if revision else REFS
-    return sha256(''.join(''.join(reference(r, pilot, v1=v1, revision=revision, field=field)) for r in names).encode()).hexdigest()
+    parts = (reference(r, pilot, v1=v1, revision=revision, field=field, design12=design12) for r in names)
+    return sha256(''.join(text for pair in parts for text in pair).encode()).hexdigest()
 
 
 def ledger(rows):
@@ -144,25 +150,36 @@ def transfer_report():
     return '\n'.join(lines) + '\n'
 
 
-def design_report():
+def design_report(*, refinement=False):
     """Recompute paired decisions. Keep browser observations and planned behaviour separate."""
-    study = read('evals/design-results.json')
-    tasks = read('evals/design-flow.json')
-    checks = read('evals/design-rubric.json')
-    arms = ('v11', 'current')
-    if (study['inputs_sha256'] != material() or study['field_sha256'] != material(field=True)
-            or study['tasks_sha256'] != sha256((ROOT / 'evals/design-flow.json').read_bytes()).hexdigest()
-            or study['checks_sha256'] != sha256((ROOT / 'evals/design-rubric.json').read_bytes()).hexdigest()):
+    prefix = 'refinement' if refinement else 'design'
+    study = read(f'evals/{prefix}-results.json')
+    tasks = read(f'evals/{prefix}-flow.json')
+    checks = read(f'evals/{prefix}-rubric.json')
+    arms = ('v12' if refinement else 'v11', 'current')
+    baseline = material(design12=True) if refinement else material(field=True)
+    key = 'v12_sha256' if refinement else 'field_sha256'
+    if (study['inputs_sha256'] != material(design12=not refinement) or study[key] != baseline
+            or study['tasks_sha256'] != sha256((ROOT / f'evals/{prefix}-flow.json').read_bytes()).hexdigest()
+            or study['checks_sha256'] != sha256((ROOT / f'evals/{prefix}-rubric.json').read_bytes()).hexdigest()):
         raise ValueError('Repeat the design flow study for changed instructions or cases.')
     if (not tasks or set(tasks) != set(checks) or set(arms) != set(study['runs'])
             or any(set(study['runs'][a]) != set(tasks) for a in arms)):
         raise ValueError('Unmatched design tasks')
-    lines = ['# Decisiones antes del primer diseño', '',
-             'Las respuestas describen qué haría el agente. No miden el diseño entregado ni ventas. '
-             '[Método y límites](exploracion.md) · [Casos](../evals/design-flow.json) · '
-             '[Criterios](../evals/design-rubric.json) · [Respuestas y votos](../evals/design-results.json)', '',
+    if refinement:
+        title = '# Revisión de señales visuales'
+        method = 'Dos sesiones nuevas, una por versión. [Método y límites](criterio.md)'
+        versions = '| Caso | v1.2 | v1.3 |'
+    else:
+        title = '# Decisiones antes del primer diseño'
+        method = ('Las respuestas describen qué haría el agente. No miden el diseño entregado ni ventas. '
+                  '[Método y límites](exploracion.md)')
+        versions = '| Caso | v1.1 | v1.2 |'
+    lines = [title, '',
+             f'{method} · [Casos](../evals/{prefix}-flow.json) · [Criterios](../evals/{prefix}-rubric.json) · '
+             f'[Respuestas y votos](../evals/{prefix}-results.json)', '',
              'Cada dígito representa un criterio, en orden. Solo se acredita si ambos revisores lo confirman.', '',
-             '| Caso | v1.1 | v1.2 |', '|---|---:|---:|']
+             versions, '|---|---:|---:|']
     totals = [0, 0]
     for key in tasks:
         width = len(checks[key])
@@ -190,6 +207,7 @@ def render():
     yield 'docs/results.md', trial_report()
     yield 'docs/transfer.md', transfer_report()
     yield 'docs/design-flow.md', design_report()
+    yield 'docs/refinement.md', design_report(refinement=True)
 
 
 def main():

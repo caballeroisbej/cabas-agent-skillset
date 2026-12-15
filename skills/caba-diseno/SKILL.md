@@ -11,4 +11,4 @@ Al diseñar o rediseñar sigue [dirección](references/direccion.md) antes del c
 - [Controles](references/controles.md) · [Movimiento](references/motion.md)
 - [Mapa](references/mapa.md) · [Video](references/video.md)
 
-Ante críticas lee [preferencias](references/gusto.md).
+En críticas o variantes lee arte y [preferencias](references/gusto.md).
